@@ -57,11 +57,16 @@ export function ensureSchema(): Promise<void> {
       await sql.query(UNIQUE_EMAIL_INDEX);
     } catch (error) {
       if (!isUniqueViolation(error)) throw error;
-      // Pre-existing duplicate emails: keep the app up; the check in
-      // createSubmission() still rejects new duplicates.
+      const reason = error instanceof Error ? error.message : String(error);
+      // Two instances creating the same index at the same instant: the loser
+      // gets a catalog unique-violation, and the winner has made the index.
+      if (reason.includes("pg_class_relname_nsp_index")) return;
+      // Otherwise the existing rows contain duplicate emails. Keep the app up;
+      // createSubmission() still rejects new duplicates. (Only the message is
+      // logged: Postgres puts the offending email in the error *detail*.)
       console.warn(
-        "[db] Could not create the unique (segment, email) index because existing " +
-          "submissions already contain duplicate emails. Remove the duplicates to enforce it in the database.",
+        `[db] Unique (segment, email) index not created (${reason}). ` +
+          "Remove duplicate submissions and restart to enforce it in the database.",
       );
     }
   })().catch((error) => {

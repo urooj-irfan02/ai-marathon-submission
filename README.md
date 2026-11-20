@@ -17,7 +17,7 @@ shadcn/ui · Neon PostgreSQL · Cloudinary · Sonner · React Hook Form + Zod
 | `/submit/segment-3` | Scenario + iterations (first **3 mandatory**: initial, first and second modification; add more) |
 | `/admin/login` | Admin sign-in (credentials come from env vars) |
 | `/admin` | Stats, segment filter, search, paginated table, **CSV export** |
-| `/admin/submissions/[id]` | Full submission: participant, scenario, every prompt with its image |
+| `/admin/submissions/[id]` | Full submission: participant, scenario, every prompt with its image, and a **Delete** button |
 | `POST /api/uploads/sign` | Issues a signed Cloudinary upload ticket |
 
 Submitting shows a confirmation screen with a unique reference ID such as `AIM-S2-7K3Q9X`.
@@ -102,8 +102,16 @@ route handler and action re-checks the session itself. If `ADMIN_EMAIL` /
   Cloudinary media library if storage matters.
 - **Abuse protection:** the signing endpoint and form are public. For a large public
   event, add rate limiting (e.g. Vercel Firewall) in front of `/api/uploads/sign`.
-- **Duplicates:** the same person can submit more than once; all submissions are kept
-  and visible to admins.
+- **One submission per email per segment.** An email can submit once to Segment 2 and
+  once to Segment 3, but never twice to the same segment (case-insensitive). This is
+  enforced twice: a friendly check in the app, and a unique index on
+  `(segment, lower(email))` in Postgres as the race-proof backstop. If a database
+  already holds duplicates, the index can't be created: the app logs a warning,
+  keeps running, and still blocks new duplicates; remove the duplicates and restart.
+- **Deleting a submission** (admin, with a confirmation dialog) permanently removes the
+  row and its items, and best-effort deletes its images from Cloudinary. If Cloudinary
+  can't be reached the submission is still deleted and the admin is warned that the
+  images need removing manually. Deleting also frees the email to submit again.
 - **`fetch failed` / `ETIMEDOUT` from the database:** this is a network problem, not a
   missing table (tables are created automatically). Far from the Neon region (e.g.
   South Asia → `us-east-2`) Node's default 250 ms per-address connect window is too
