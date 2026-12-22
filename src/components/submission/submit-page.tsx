@@ -101,7 +101,7 @@ export function SubmitPage({ segmentId }: { segmentId: SegmentId }) {
             aria-hidden
             className="bg-grid mask-fade pointer-events-none absolute inset-0 opacity-75"
           />
-          <div className="relative mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-12">
+          <div className="relative mx-auto w-[95%] 2xl:max-w-[1440px] py-10 sm:py-12">
             <div className="flex flex-wrap items-center gap-2">
               <span className="panel-label">AI Marathon Hackathon</span>
               <Badge variant="secondary">{segment.name}</Badge>
@@ -149,7 +149,7 @@ export function SubmitPage({ segmentId }: { segmentId: SegmentId }) {
           </div>
         </div>
 
-        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="mx-auto w-[95%] 2xl:max-w-[1440px] py-8 sm:py-10">
           {!SUBMISSIONS_OPEN ? (
             <div className="space-y-5">
               <Alert variant="warning">
