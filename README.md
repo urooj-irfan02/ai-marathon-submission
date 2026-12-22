@@ -1,9 +1,8 @@
-# AI Marathon · Submission Portal
+# AI Computing · Indus University AI Computing Society
 
-A submission site for an **AI Image Creation & Prompt Engineering Competition**.
-Participants submit a scenario plus prompt/image pairs for **Segment 2** (Prompt
-Engineering) or **Segment 3** (AI Image Creation & Iteration). Organisers review
-everything in a password-protected admin dashboard.
+The official events hub for the **AI Computing Society at Indus University**, styled with the **Creative Crimson** dark design system (`DESIGN.md`).
+
+The site hosts society information and an **Events** tabbed directory featuring the completed **AI Marathon** hackathon archive with its two segments (**1. Prompt Engineering** and **2. AI Image Creation & Iteration**). Submissions are currently **closed** (`SUBMISSIONS_OPEN = false` in `src/lib/config.ts`).
 
 **Stack:** Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 ·
 shadcn/ui · Neon PostgreSQL · Cloudinary · Sonner · React Hook Form + Zod
@@ -12,15 +11,16 @@ shadcn/ui · Neon PostgreSQL · Cloudinary · Sonner · React Hook Form + Zod
 
 | Route | What it does |
 | --- | --- |
-| `/` | Landing page with the two segment options |
-| `/submit/segment-2` | Scenario + prompt/image pairs (1 required, add as many as you like) |
-| `/submit/segment-3` | Scenario + iterations (first **3 mandatory**: initial, first and second modification; add more) |
+| `/` | Indus University AI Computing Society home page with embedded Events tabs |
+| `/events` | Dedicated Events workspace with `All Events`, `AI Marathon`, and `Upcoming` tabs |
+| `/submit/segment-2` | Prompt Engineering page (currently shows Submission Closed) |
+| `/submit/segment-3` | AI Image Creation & Iteration page (currently shows Submission Closed) |
 | `/admin/login` | Admin sign-in (credentials come from env vars) |
 | `/admin` | Stats, segment filter, search, paginated table, **CSV export** |
 | `/admin/submissions/[id]` | Full submission: participant, scenario, every prompt with its image, and a **Delete** button |
-| `POST /api/uploads/sign` | Issues a signed Cloudinary upload ticket |
+| `POST /api/uploads/sign` | Issues a signed Cloudinary upload ticket (returns 403 while submissions are closed) |
 
-Submitting shows a confirmation screen with a unique reference ID such as `AIM-S2-7K3Q9X`.
+Submitting (when enabled) shows a confirmation screen with a unique reference ID such as `AIC-S2-7K3Q9X`.
 
 ## Setup
 
