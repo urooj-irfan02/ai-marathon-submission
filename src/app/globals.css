@@ -7,91 +7,168 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-source-sans-3), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-source-code-pro), ui-monospace, monospace;
+  --font-heading: var(--font-source-sans-3), ui-sans-serif, system-ui, sans-serif;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-text: var(--destructive-text);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-success-text: var(--success-text);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-text: var(--warning-text);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-hover: var(--info-hover);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --color-brand-from: var(--brand-from);
-  --color-brand-to: var(--brand-to);
-  --color-brand-accent: var(--brand-accent);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-  --shadow-soft: 0 1px 2px oklch(0.25 0.05 275 / 0.04),
-    0 8px 24px -8px oklch(0.3 0.08 275 / 0.1);
-  --shadow-lift: 0 2px 4px oklch(0.25 0.05 275 / 0.05),
-    0 20px 40px -12px oklch(0.4 0.15 277 / 0.22);
-  --animate-float: float 8s ease-in-out infinite;
-  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    50% {
-      transform: translate3d(0, -14px, 0);
-    }
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+  --color-hero-surface: var(--hero-surface);
+  --color-surface-nested: var(--surface-nested);
+  --color-surface-floating: var(--surface-floating);
+  --color-crimson: var(--crimson);
+  --color-crimson-hover: var(--crimson-hover);
+  --color-accent-gold: var(--accent-gold);
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+  --radius-4xl: 9999px;
+  --shadow-soft: var(--elevation-soft);
+  --shadow-lift: var(--elevation-lift);
+  --shadow-modal: var(--elevation-modal);
 }
 
+/* Light Mode: Default warm editorial crimson + bronze palette */
 :root {
-  --background: oklch(0.985 0.004 270);
-  --foreground: oklch(0.21 0.035 275);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.035 275);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.035 275);
-  --primary: oklch(0.5 0.22 277);
-  --primary-foreground: oklch(0.99 0.005 277);
-  --secondary: oklch(0.955 0.02 277);
-  --secondary-foreground: oklch(0.32 0.12 277);
-  --muted: oklch(0.965 0.008 270);
-  --muted-foreground: oklch(0.48 0.03 270);
-  --accent: oklch(0.95 0.03 280);
-  --accent-foreground: oklch(0.36 0.16 277);
-  --destructive: oklch(0.56 0.23 27);
-  --success: oklch(0.58 0.15 160);
-  --success-foreground: oklch(0.99 0.01 160);
-  --border: oklch(0.915 0.012 270);
-  --input: oklch(0.88 0.015 270);
-  --ring: oklch(0.6 0.19 277);
-  --radius: 0.75rem;
+  color-scheme: light;
+  --background: #faf8f5;
+  --hero-surface: #f3efe8;
+  --foreground: #1a1614;
+  --card: #ffffff;
+  --card-foreground: #1a1614;
+  --popover: #ffffff;
+  --popover-foreground: #1a1614;
+  --surface-nested: #f7f3ec;
+  --surface-floating: #ece6da;
 
-  --brand-from: oklch(0.52 0.22 270);
-  --brand-to: oklch(0.56 0.25 305);
-  --brand-accent: oklch(0.78 0.13 210);
+  /* Crimson CTA / brand accent */
+  --crimson: #c4161c;
+  --crimson-hover: #9e1015;
+  --primary: #c4161c;
+  --primary-foreground: #ffffff;
+  --primary-text: #a81217;
+
+  /* Warm Bronze / Amber accent, paired naturally with crimson */
+  --accent-gold: #a8550a;
+  --info: #a8550a;
+  --info-hover: #894407;
+  --info-foreground: #ffffff;
+
+  --secondary: #e8e1d5;
+  --secondary-hover: #dcd3c4;
+  --secondary-foreground: #201a16;
+  --muted: #f2ece2;
+  --muted-foreground: #615850;
+  --accent: #eee8dd;
+  --accent-foreground: #1a1614;
+
+  --destructive: #c41d29;
+  --destructive-foreground: #ffffff;
+  --destructive-text: #a0151f;
+  --success: #167c56;
+  --success-foreground: #ffffff;
+  --success-text: #126646;
+  --warning: #b45d09;
+  --warning-foreground: #ffffff;
+  --warning-text: #8c4806;
+
+  --border: #e1d9cc;
+  --input: #d5cbbd;
+  --ring: #a8550a;
+  --radius: 4px;
+
+  --grid-line: rgba(26, 22, 20, 0.05);
+  --selection-bg: rgba(196, 22, 28, 0.14);
+  --selection-fg: #1a1614;
+  --elevation-soft: 0 1px 3px rgba(26, 22, 20, 0.06), 0 4px 12px rgba(26, 22, 20, 0.04);
+  --elevation-lift: 0 4px 16px rgba(26, 22, 20, 0.1);
+  --elevation-modal: 0 12px 32px rgba(26, 22, 20, 0.16);
+}
+
+/* Dark Mode: Optional warm espresso-obsidian + crimson & champagne gold */
+.dark {
+  color-scheme: dark;
+  --background: #14100f;
+  --hero-surface: #0e0b0a;
+  --foreground: #f5f1ec;
+  --card: #1d1816;
+  --card-foreground: #f5f1ec;
+  --popover: #1d1816;
+  --popover-foreground: #f5f1ec;
+  --surface-nested: #251f1c;
+  --surface-floating: #2f2723;
+
+  /* Crimson CTA / brand accent */
+  --crimson: #e02826;
+  --crimson-hover: #c41e1c;
+  --primary: #e02826;
+  --primary-foreground: #ffffff;
+  --primary-text: #ff7b78;
+
+  /* Warm Champagne Gold accent, paired naturally with crimson */
+  --accent-gold: #e5a952;
+  --info: #e5a952;
+  --info-hover: #d4953a;
+  --info-foreground: #14100f;
+
+  --secondary: #302823;
+  --secondary-hover: #3d332c;
+  --secondary-foreground: #f5f1ec;
+  --muted: #181412;
+  --muted-foreground: #b3a69a;
+  --accent: #2c2420;
+  --accent-foreground: #f5f1ec;
+
+  --destructive: #d93b43;
+  --destructive-foreground: #ffffff;
+  --destructive-text: #ff7b82;
+  --success: #2d9d78;
+  --success-foreground: #ffffff;
+  --success-text: #5ad1a8;
+  --warning: #e59938;
+  --warning-foreground: #14100f;
+  --warning-text: #f3bc6f;
+
+  --border: #3b312b;
+  --input: #453932;
+  --ring: #e5a952;
+
+  --grid-line: rgba(245, 241, 236, 0.045);
+  --selection-bg: rgba(224, 40, 38, 0.28);
+  --selection-fg: #ffffff;
+  --elevation-soft: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --elevation-lift: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --elevation-modal: 0 8px 28px rgba(0, 0, 0, 0.52);
 }
 
 @layer base {
@@ -100,19 +177,24 @@
   }
   html {
     @apply font-sans;
-    color-scheme: light;
     scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
   }
   body {
     @apply bg-background text-foreground antialiased;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-size: 14px;
   }
   h1,
   h2,
   h3 {
-    @apply font-heading tracking-tight;
+    @apply font-heading tracking-tight text-foreground;
   }
   ::selection {
-    background: oklch(0.52 0.22 270 / 0.2);
+    background: var(--selection-bg);
+    color: var(--selection-fg);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -121,40 +203,29 @@
   }
 }
 
-@utility bg-brand-gradient {
-  background-image: linear-gradient(
-    135deg,
-    var(--brand-from),
-    var(--brand-to)
-  );
+/* Signature 11px uppercase tracked panel label */
+@utility panel-label {
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
 }
 
-@utility text-brand-gradient {
-  background-image: linear-gradient(
-    100deg,
-    var(--brand-from) 10%,
-    var(--brand-to) 60%,
-    var(--brand-accent) 110%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Soft dotted grid used behind hero sections. */
+/* Subtle engineering grid background for hero/header surfaces */
 @utility bg-grid {
-  background-image: radial-gradient(
-    oklch(0.45 0.08 275 / 0.16) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* Fades an element's edges out, for the grid above. */
+/* Radial mask to fade grid gently toward edges */
 @utility mask-fade {
   mask-image: radial-gradient(
-    ellipse 70% 60% at 50% 0%,
-    black 30%,
+    ellipse 75% 70% at 50% 0%,
+    black 25%,
     transparent 100%
   );
 }
