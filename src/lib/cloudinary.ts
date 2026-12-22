@@ -113,3 +113,105 @@ export async function deleteAssets(publicIds: string[]) {
   const removed = statuses.filter((s) => s === "deleted" || s === "not_found").length;
   return { removed, failed: ours.length - removed };
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Raw ZIP Uploads (Hackverse AI Hackathon Phase 2)                          */
+/* -------------------------------------------------------------------------- */
+
+export const HACKATHON_ZIP_FOLDER = "hackverse/ai-hackathon/zips";
+export const HACKATHON_ZIP_MAX_BYTES = 10 * 1024 * 1024; // 10 MB Cloudinary free raw limit
+
+export interface RawZipAsset {
+  publicId: string;
+  version: number;
+  signature: string;
+  bytes: number;
+  originalName: string;
+}
+
+export function createRawZipUploadTicket(): UploadTicket {
+  const { cloudName, apiKey, apiSecret } = env.cloudinary;
+  const publicId = `${HACKATHON_ZIP_FOLDER}/${randomBytes(10).toString("hex")}.zip`;
+
+  const paramsToSign = {
+    asset_folder: HACKATHON_ZIP_FOLDER,
+    public_id: publicId,
+    timestamp: Math.round(Date.now() / 1000),
+  };
+
+  const signature = cloudinary.utils.api_sign_request(paramsToSign, apiSecret);
+
+  return {
+    uploadUrl: `https://api.cloudinary.com/v1_1/${cloudName}/raw/upload`,
+    fields: {
+      ...Object.fromEntries(
+        Object.entries(paramsToSign).map(([key, value]) => [key, String(value)]),
+      ),
+      api_key: apiKey,
+      signature,
+    },
+  };
+}
+
+export function verifyUploadedRawZip(asset: RawZipAsset): string | null {
+  const { cloudName, apiSecret } = env.cloudinary;
+
+  if (!asset.publicId.startsWith(`${HACKATHON_ZIP_FOLDER}/`)) {
+    return null;
+  }
+  if (!asset.publicId.endsWith(".zip")) {
+    return null;
+  }
+  if (asset.bytes <= 0 || asset.bytes > HACKATHON_ZIP_MAX_BYTES) {
+    return null;
+  }
+
+  const payload = `public_id=${asset.publicId}&version=${asset.version}${apiSecret}`;
+  const valid = (["sha1", "sha256"] as const).some((algorithm) =>
+    safeEqual(asset.signature, createHash(algorithm).update(payload).digest("hex")),
+  );
+  if (!valid) return null;
+
+  return `https://res.cloudinary.com/${cloudName}/raw/upload/v${asset.version}/${asset.publicId}`;
+}
+
+export function getSignedZipDownloadUrl(publicId: string): string {
+  const { cloudName, apiKey, apiSecret } = env.cloudinary;
+  cloudinary.config({
+    cloud_name: cloudName,
+    api_key: apiKey,
+    api_secret: apiSecret,
+    secure: true,
+  });
+
+  // For `raw` assets whose public_id already ends in `.zip`, pass empty format
+  // so Cloudinary does not append a duplicate `.zip` extension.
+  return cloudinary.utils.private_download_url(publicId, "", {
+    resource_type: "raw",
+    type: "upload",
+    expires_at: Math.floor(Date.now() / 1000) + 300, // 5 minutes
+    attachment: true,
+  });
+}
+
+export async function deleteRawZipAsset(publicId: string | null | undefined) {
+  if (!publicId || !publicId.startsWith(`${HACKATHON_ZIP_FOLDER}/`)) return;
+  const { cloudName, apiKey, apiSecret } = env.cloudinary;
+  cloudinary.config({
+    cloud_name: cloudName,
+    api_key: apiKey,
+    api_secret: apiSecret,
+    secure: true,
+  });
+
+  await Promise.race([
+    cloudinary.api.delete_resources([publicId], {
+      resource_type: "raw",
+      type: "upload",
+      invalidate: true,
+    }),
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error("Cloudinary raw delete timed out")), 15_000),
+    ),
+  ]);
+}
