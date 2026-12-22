@@ -1,16 +1,32 @@
 /**
- * Competition-wide configuration. Safe to import from both server and client
- * code — it must never contain secrets.
+ * Site-wide configuration for the Indus University AI Computing Society.
+ * Safe to import from both server and client code. Must never contain secrets.
  */
 
-export const COMPETITION = {
-  name: "AI Marathon",
-  title: "AI Image Creation & Prompt Engineering Competition",
+export const SOCIETY = {
+  name: "AI Computing",
+  fullName: "AI Computing Society",
+  university: "Indus University",
+  tagline: "AI & Technology Events at Indus University",
   description:
-    "Craft sharp prompts, generate striking images, and show the world how you think with AI.",
-  /** Prefix used for submission reference IDs, e.g. AIM-S2-7K3Q9X */
-  referencePrefix: "AIM",
+    "Official events hub of the AI Computing Society at Indus University, organizing AI hackathons, prompt engineering challenges, workshops, and creative technology competitions.",
+  /** Prefix used for submission reference IDs, e.g. AIC-S2-7K3Q9X */
+  referencePrefix: "AIC",
 } as const;
+
+/**
+ * Legacy export kept so existing DB/submission helpers continue importing
+ * `COMPETITION.referencePrefix` without breaking stored data.
+ */
+export const COMPETITION = {
+  name: SOCIETY.name,
+  title: `${SOCIETY.fullName} · ${SOCIETY.university}`,
+  description: SOCIETY.description,
+  referencePrefix: SOCIETY.referencePrefix,
+} as const;
+
+/** Global switch controlling whether AI Marathon submissions are open. */
+export const SUBMISSIONS_OPEN = false;
 
 export const IMAGE_RULES = {
   maxBytes: 10 * 1024 * 1024,
@@ -48,6 +64,8 @@ export interface ItemCopy {
 
 export interface SegmentConfig {
   id: SegmentId;
+  /** Display number shown under the AI Marathon event tab (1 or 2). */
+  displayNumber: number;
   slug: string;
   href: string;
   name: string;
@@ -55,9 +73,12 @@ export interface SegmentConfig {
   title: string;
   description: string;
   formIntro: string;
+  highlight: string;
+  includes: string[];
   cta: string;
   addLabel: string;
   minItems: number;
+  submissionsOpen: boolean;
   cloudinaryFolder: string;
   itemCopy: (index: number) => ItemCopy;
 }
@@ -68,7 +89,7 @@ const ITERATION_STEPS: ItemCopy[] = [
     promptLabel: "Initial prompt",
     imageLabel: "Initial image",
     promptPlaceholder:
-      "Write the prompt you used to generate your very first image…",
+      "Write the prompt you used to generate your very first image...",
     hint: "Your starting point: the first prompt and the image it produced.",
   },
   {
@@ -92,18 +113,26 @@ const ITERATION_STEPS: ItemCopy[] = [
 export const SEGMENTS: Record<SegmentId, SegmentConfig> = {
   2: {
     id: 2,
+    displayNumber: 1,
     slug: "segment-2",
     href: "/submit/segment-2",
-    name: "Segment 2",
+    name: "Segment 1",
     shortTitle: "Prompt Engineering",
-    title: "Segment 2 – Prompt Engineering",
+    title: "1. Prompt Engineering",
     description:
-      "Submit your scenario, prompts, and generated images. Participants will be judged primarily on prompt quality.",
+      "Submit your scenario, prompts, and generated images. Participants were judged primarily on prompt quality, structure, and precision.",
     formIntro:
       "Describe your scenario, then add the prompt you wrote together with the image it generated. You can add as many prompt and image pairs as you like.",
-    cta: "Submit for Segment 2",
+    highlight: "Judged primarily on prompt quality",
+    includes: [
+      "Scenario brief & objective",
+      "Exact prompt and generated image pairs",
+      "Multiple prompt variations allowed",
+    ],
+    cta: SUBMISSIONS_OPEN ? "Submit Entry" : "Submission Closed",
     addLabel: "Add Another Prompt & Image",
     minItems: 1,
+    submissionsOpen: SUBMISSIONS_OPEN,
     cloudinaryFolder: "competition/segment-2",
     itemCopy: (index) => ({
       title: `Prompt ${index + 1} & Image ${index + 1}`,
@@ -111,34 +140,189 @@ export const SEGMENTS: Record<SegmentId, SegmentConfig> = {
       imageLabel: `Image ${index + 1}`,
       promptPlaceholder:
         index === 0
-          ? "Paste the exact prompt you used to generate the image…"
-          : "Paste the prompt you used for this additional image…",
+          ? "Paste the exact prompt you used to generate the image..."
+          : "Paste the prompt you used for this additional image...",
     }),
   },
   3: {
     id: 3,
+    displayNumber: 2,
     slug: "segment-3",
     href: "/submit/segment-3",
-    name: "Segment 3",
+    name: "Segment 2",
     shortTitle: "AI Image Creation & Iteration",
-    title: "Segment 3 – AI Image Creation & Iteration",
+    title: "2. AI Image Creation & Iteration",
     description:
-      "Submit your scenario, prompts, and generated images, demonstrating at least three creative iterations or changes.",
+      "Submit your scenario, prompts, and generated images demonstrating at least three creative iterations or refinements.",
     formIntro:
       "Describe your scenario, then walk us through your creative process. Show your initial image and at least two further modifications.",
-    cta: "Submit for Segment 3",
+    highlight: "Minimum of three creative iterations",
+    includes: [
+      "Scenario brief & creative direction",
+      "Initial prompt + generated image",
+      "First & second modification steps with outputs",
+    ],
+    cta: SUBMISSIONS_OPEN ? "Submit Entry" : "Submission Closed",
     addLabel: "Add Another Iteration",
     minItems: 3,
+    submissionsOpen: SUBMISSIONS_OPEN,
     cloudinaryFolder: "competition/segment-3",
     itemCopy: (index) =>
       ITERATION_STEPS[index] ?? {
         title: `Iteration ${index + 1} + Image`,
         promptLabel: `Iteration ${index + 1} prompt`,
         imageLabel: `Iteration ${index + 1} image`,
-        promptPlaceholder: "Write the prompt you used for this iteration…",
+        promptPlaceholder: "Write the prompt you used for this iteration...",
       },
   },
 };
+
+/* -------------------------------------------------------------------------- */
+/*  Hackverse Configuration                                                   */
+/* -------------------------------------------------------------------------- */
+
+export type HackathonPhase = "closed" | "phase1" | "phase2";
+export type PromptSlot = 1 | 2 | 3;
+
+export const HACKATHON_DOMAINS = [
+  "Healthcare & Wellbeing",
+  "Education & EdTech",
+  "Climate, Energy & Sustainability",
+  "FinTech & Economic Inclusion",
+  "Agriculture & Food Security",
+  "Smart Cities & Civic Tech",
+  "Cybersecurity, Safety & Trust",
+  "Accessibility & Developer Productivity",
+] as const;
+
+export type HackathonDomain = (typeof HACKATHON_DOMAINS)[number];
+
+export const PROMPT_FORGE_SEMESTERS = [6, 7, 8] as const;
+export type PromptForgeSemester = (typeof PROMPT_FORGE_SEMESTERS)[number];
+
+export const PROMPT_FORGE_PROGRAMS = [
+  "BS Computer Science",
+  "BS Software Engineering",
+  "BS Artificial Intelligence",
+  "BS Data Science",
+  "BS Information Technology",
+  "BS Cyber Security",
+  "Other Computing Program",
+] as const;
+
+export type PromptForgeProgram = (typeof PROMPT_FORGE_PROGRAMS)[number];
+
+export const PROMPT_FORGE_WORD_TARGET = {
+  min: 300,
+  max: 600,
+  copyWarningPercent: 50,
+} as const;
+
+export const NSCT_RUBRIC = [
+  {
+    code: "C1",
+    title: "Abstraction",
+    marks: 20,
+    description:
+      "Define high-level system architecture, isolate components, and keep implementation noise clear of core boundaries.",
+  },
+  {
+    code: "C2",
+    title: "Problem Formulation",
+    marks: 25,
+    description:
+      "State the core engineering problem, explicit inputs and outputs, known facts, unknowns, and past failures to verify.",
+  },
+  {
+    code: "C3",
+    title: "Design & Evaluation Strategy",
+    marks: 25,
+    description:
+      "Address conflicting stakeholders and trade-offs, and demand evaluation metrics covering safety, compliance, and social impact.",
+  },
+  {
+    code: "C4",
+    title: "Tools, Constraints & Limits",
+    marks: 20,
+    description:
+      "Specify realistic tools, tech stacks, budget, bandwidth, and security constraints along with their known limitations.",
+  },
+  {
+    code: "C5",
+    title: "Prompt Craft & Verifiability",
+    marks: 10,
+    description:
+      "Assign clear roles and context, use structured output formatting, and avoid copying scenario text or adding vague buzzwords.",
+  },
+] as const;
+
+export const HACKVERSE = {
+  id: "hackverse",
+  title: "Hackverse",
+  category: "Hackathon",
+  status: "open",
+  statusLabel: "Live Today",
+  summary:
+    "A live campus competition at Indus University featuring a 3-hour solo AI Hackathon (two-phase build with locked problem statements) and Prompt Forge, an NSCT-aligned prompt engineering contest across 3 slots.",
+  host: "AI Computing Society",
+  location: "Indus University",
+  segments: {
+    aiHackathon: {
+      title: "1. AI Hackathon",
+      href: "/events/hackverse/ai-hackathon",
+      duration: "3 Hours Total (1h Brainstorm + 2h Build)",
+      format: "Solo Participation",
+      description:
+        "Work solo to solve a real-world problem powered by AI across one of 8 domains. Submit and lock your problem statement after Hour 1, then submit your finished project in Phase 2.",
+    },
+    promptForge: {
+      title: "2. Prompt Forge",
+      href: "/events/hackverse/prompt-forge",
+      duration: "30 Minutes per Slot (3 Slots)",
+      format: "6th, 7th & 8th Semesters (NSCT Guidelines)",
+      description:
+        "Write a structured, systems-level engineering prompt responding to the live slot scenario. No live AI output is required; your written prompt is graded against the NSCT C1 to C5 rubric.",
+    },
+  },
+} as const;
+
+export interface SocietyEvent {
+  id: string;
+  title: string;
+  category: "Hackathon" | "Workshop" | "Tech Talk" | "Competition";
+  status: "closed" | "upcoming" | "open";
+  statusLabel: string;
+  summary: string;
+  host: string;
+  location: string;
+  segmentIds: SegmentId[];
+}
+
+export const EVENTS: SocietyEvent[] = [
+  {
+    id: "hackverse",
+    title: HACKVERSE.title,
+    category: HACKVERSE.category,
+    status: HACKVERSE.status,
+    statusLabel: HACKVERSE.statusLabel,
+    summary: HACKVERSE.summary,
+    host: HACKVERSE.host,
+    location: HACKVERSE.location,
+    segmentIds: [],
+  },
+  {
+    id: "ai-marathon",
+    title: "AI Marathon",
+    category: "Hackathon",
+    status: "closed",
+    statusLabel: "Submission Closed",
+    summary:
+      "A two-segment AI hackathon hosted by the AI Computing Society at Indus University, challenging students on prompt engineering and iterative AI image creation.",
+    host: "AI Computing Society",
+    location: "Indus University",
+    segmentIds: [2, 3],
+  },
+];
 
 export function isSegmentId(value: unknown): value is SegmentId {
   return value === 2 || value === 3;
@@ -147,4 +331,12 @@ export function isSegmentId(value: unknown): value is SegmentId {
 export function segmentFromNumber(value: unknown): SegmentConfig | null {
   const n = typeof value === "string" ? Number(value) : value;
   return isSegmentId(n) ? SEGMENTS[n] : null;
+}
+
+export function isHackathonPhase(value: unknown): value is HackathonPhase {
+  return value === "closed" || value === "phase1" || value === "phase2";
+}
+
+export function isPromptSlot(value: unknown): value is PromptSlot {
+  return value === 1 || value === 2 || value === 3;
 }
