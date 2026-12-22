@@ -76,7 +76,7 @@ export default function Home() {
             className="pointer-events-none absolute top-0 left-1/2 h-px w-full max-w-4xl -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/70 to-transparent"
           />
 
-          <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="relative mx-auto grid w-[95%] 2xl:max-w-[1440px] items-center gap-8 py-14 sm:py-20 lg:grid-cols-[1.35fr_0.65fr]">
             <div>
               <div className="inline-flex items-center gap-2 rounded-[4px] border border-border bg-card px-2.5 py-1">
                 <span className="size-2 rounded-full bg-primary" aria-hidden />
@@ -165,7 +165,7 @@ export default function Home() {
           aria-label="Society overview"
           className="border-b border-border bg-card"
         >
-          <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 divide-x divide-y divide-border sm:grid-cols-4 sm:divide-y-0">
+          <dl className="mx-auto grid w-[95%] 2xl:max-w-[1440px] grid-cols-2 divide-x divide-y divide-border sm:grid-cols-4 sm:divide-y-0">
             {OVERVIEW_STATS.map(({ label, value, icon: Icon }) => (
               <div key={label} className="px-4 py-4 sm:px-6">
                 <dt className="flex items-center gap-1.5">
@@ -184,7 +184,7 @@ export default function Home() {
         <section
           id="events"
           aria-labelledby="events-heading"
-          className="mx-auto w-full max-w-6xl scroll-mt-16 px-4 py-14 sm:px-6 sm:py-16"
+          className="mx-auto w-[95%] 2xl:max-w-[1440px] scroll-mt-16 py-14 sm:py-16"
         >
           <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
@@ -231,7 +231,7 @@ export default function Home() {
           aria-labelledby="about-heading"
           className="scroll-mt-16 border-t border-border bg-hero-surface"
         >
-          <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+          <div className="mx-auto w-[95%] 2xl:max-w-[1440px] py-14 sm:py-16">
             <div className="max-w-2xl">
               <span className="panel-label">About {SOCIETY.name}</span>
               <h2
