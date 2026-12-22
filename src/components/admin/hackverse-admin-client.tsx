@@ -29,6 +29,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
   HACKATHON_DOMAINS,
+  PROMPT_FORGE_SEMESTERS,
+  formatSemesterShort,
   type HackathonPhase,
   type PromptSlot,
 } from "@/lib/config";
@@ -809,9 +811,11 @@ export function HackverseAdminClient({
                 className="h-8 rounded-[4px] border border-border bg-card px-2 text-[13px] text-foreground"
               >
                 <option value="all">All Semesters</option>
-                <option value="6">6th Sem</option>
-                <option value="7">7th Sem</option>
-                <option value="8">8th Sem</option>
+                {PROMPT_FORGE_SEMESTERS.map((sem) => (
+                  <option key={sem} value={String(sem)}>
+                    {formatSemesterShort(sem)}
+                  </option>
+                ))}
               </select>
               <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-[4px] border border-border bg-card px-2.5 text-[12px] font-semibold text-foreground">
                 <input
@@ -851,7 +855,7 @@ export function HackverseAdminClient({
                               </span>
                               <Badge variant="info">Slot {row.slot}</Badge>
                               <Badge variant="outline">
-                                {row.semester}th Sem
+                                {formatSemesterShort(row.semester)}
                               </Badge>
                               <Badge
                                 variant={
