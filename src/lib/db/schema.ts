@@ -94,7 +94,7 @@ export const SCHEMA_STATEMENTS: string[] = [
     student_name             text        NOT NULL,
     email                    text        NOT NULL,
     student_id               text        NOT NULL,
-    semester                 smallint    NOT NULL CHECK (semester IN (6, 7, 8)),
+    semester                 smallint    NOT NULL CHECK (semester BETWEEN 1 AND 8),
     program                  text        NOT NULL,
     prompt_text              text        NOT NULL,
     word_count               integer     NOT NULL,
@@ -106,6 +106,8 @@ export const SCHEMA_STATEMENTS: string[] = [
      ON prompt_forge_submissions (slot, lower(email))`,
   `CREATE INDEX IF NOT EXISTS prompt_forge_created_at_idx
      ON prompt_forge_submissions (created_at DESC)`,
+  `ALTER TABLE prompt_forge_submissions DROP CONSTRAINT IF EXISTS prompt_forge_submissions_semester_check`,
+  `ALTER TABLE prompt_forge_submissions ADD CONSTRAINT prompt_forge_submissions_semester_check CHECK (semester BETWEEN 1 AND 8)`,
 ];
 
 /**
