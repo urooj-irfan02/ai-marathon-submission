@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { LoginForm } from "@/app/admin/login/login-form";
 import { LogoMark } from "@/components/site/logo";
+import { ThemeToggle } from "@/components/site/theme-toggle";
+import { SOCIETY } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Admin sign in",
@@ -11,33 +13,37 @@ export const metadata: Metadata = {
 
 export default function AdminLoginPage() {
   return (
-    <main className="relative isolate flex flex-1 items-center justify-center overflow-hidden px-4 py-16">
-      <div aria-hidden className="bg-grid mask-fade absolute inset-0 -z-10 opacity-60" />
-      <div
-        aria-hidden
-        className="absolute top-10 left-1/2 -z-10 size-80 -translate-x-1/2 rounded-full bg-brand-from/15 blur-3xl"
-      />
+    <main className="relative isolate flex flex-1 items-center justify-center overflow-hidden bg-background px-4 py-16">
+      <div className="absolute top-4 right-4 z-10">
+        <ThemeToggle />
+      </div>
+      <div aria-hidden className="bg-grid mask-fade pointer-events-none absolute inset-0 -z-10 opacity-75" />
 
       <div className="w-full max-w-sm">
-        <div className="mb-8 flex flex-col items-center text-center">
-          <LogoMark className="size-12" />
-          <h1 className="mt-5 text-2xl font-semibold">Admin sign in</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            Review every competition submission in one place.
+        <div className="mb-6 flex flex-col items-center text-center">
+          <LogoMark className="size-11" />
+          <span className="panel-label mt-4">
+            {SOCIETY.university} · {SOCIETY.name}
+          </span>
+          <h1 className="mt-1.5 text-[22px] font-bold text-foreground">
+            Admin sign in
+          </h1>
+          <p className="mt-1 text-[13px] text-muted-foreground">
+            Review event submissions and archived hackathon entries.
           </p>
         </div>
 
-        <div className="rounded-3xl bg-card p-6 shadow-lift ring-1 ring-foreground/8 sm:p-8">
+        <div className="rounded-[6px] border border-border bg-card p-6 shadow-lift">
           <LoginForm />
         </div>
 
-        <p className="mt-6 text-center text-sm">
+        <p className="mt-5 text-center text-[13px]">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors duration-100 hover:text-info"
           >
             <ArrowLeft className="size-3.5" aria-hidden />
-            Back to the competition site
+            Back to {SOCIETY.name} site
           </Link>
         </p>
       </div>
