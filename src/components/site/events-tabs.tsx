@@ -500,7 +500,7 @@ export function EventsTabs({
                         aria-hidden
                       />
                       <span className="text-foreground/90">
-                        For 6th, 7th, and 8th semester computing students
+                        For 1st to 8th semester computing students
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
