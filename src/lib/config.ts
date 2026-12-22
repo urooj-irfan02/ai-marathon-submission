@@ -197,8 +197,22 @@ export const HACKATHON_DOMAINS = [
 
 export type HackathonDomain = (typeof HACKATHON_DOMAINS)[number];
 
-export const PROMPT_FORGE_SEMESTERS = [6, 7, 8] as const;
+export const PROMPT_FORGE_SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 export type PromptForgeSemester = (typeof PROMPT_FORGE_SEMESTERS)[number];
+
+export function formatSemesterLabel(semester: number): string {
+  if (semester === 1) return "1st Semester";
+  if (semester === 2) return "2nd Semester";
+  if (semester === 3) return "3rd Semester";
+  return `${semester}th Semester`;
+}
+
+export function formatSemesterShort(semester: number): string {
+  if (semester === 1) return "1st Sem";
+  if (semester === 2) return "2nd Sem";
+  if (semester === 3) return "3rd Sem";
+  return `${semester}th Sem`;
+}
 
 export const PROMPT_FORGE_PROGRAMS = [
   "BS Computer Science",
@@ -279,7 +293,7 @@ export const HACKVERSE = {
       title: "2. Prompt Forge",
       href: "/events/hackverse/prompt-forge",
       duration: "30 Minutes per Slot (3 Slots)",
-      format: "6th, 7th & 8th Semesters (NSCT Guidelines)",
+      format: "1st to 8th Semesters (NSCT Guidelines)",
       description:
         "Write a structured, systems-level engineering prompt responding to the live slot scenario. No live AI output is required; your written prompt is graded against the NSCT C1 to C5 rubric.",
     },
