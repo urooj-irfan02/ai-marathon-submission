@@ -31,7 +31,7 @@ export default function EventsPage() {
             aria-hidden
             className="bg-grid mask-fade pointer-events-none absolute inset-0 opacity-80"
           />
-          <div className="relative mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+          <div className="relative mx-auto w-[95%] 2xl:max-w-[1440px] py-10 sm:py-12">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex size-2 rounded-full bg-primary" aria-hidden />
               <span className="panel-label">
@@ -63,7 +63,7 @@ export default function EventsPage() {
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <section className="mx-auto w-[95%] 2xl:max-w-[1440px] py-8 sm:py-10">
           <EventsTabs defaultTab="hackverse" />
         </section>
       </main>
