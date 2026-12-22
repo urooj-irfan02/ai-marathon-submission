@@ -232,9 +232,9 @@ export function ImageUploadField({
       {selected ? (
         <div
           className={cn(
-            "overflow-hidden rounded-xl border bg-card transition-colors",
-            state.status === "failed" && "border-destructive/50",
-            hasImage && "border-success/40",
+            "overflow-hidden rounded-[4px] border border-border bg-card transition-colors duration-100",
+            state.status === "failed" && "border-destructive/60",
+            hasImage && "border-success/50",
           )}
           data-invalid={shownError ? "true" : undefined}
         >
@@ -363,23 +363,23 @@ export function ImageUploadField({
           <label
             htmlFor={id}
             className={cn(
-              "flex min-h-56 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl md:min-h-64 border-2 border-dashed bg-muted/40 px-4 py-8 text-center transition-colors duration-200",
-              "hover:border-primary/50 hover:bg-accent/50",
-              dragging && "border-primary bg-accent",
-              shownError ? "border-destructive/60 bg-destructive/5" : "border-input",
+              "flex min-h-56 cursor-pointer flex-col items-center justify-center gap-3 rounded-[4px] border border-dashed bg-card px-4 py-8 text-center transition-colors duration-100 md:min-h-64",
+              "hover:border-info/70 hover:bg-surface-floating/50",
+              dragging && "border-info bg-info/10",
+              shownError ? "border-destructive bg-destructive/10" : "border-border",
             )}
           >
             <span
               className={cn(
-                "flex size-12 items-center justify-center rounded-full bg-card text-primary shadow-xs ring-1 ring-foreground/8 transition-transform",
-                dragging && "scale-110",
+                "flex size-11 items-center justify-center rounded-[4px] border border-border bg-surface-nested text-info transition-transform duration-100",
+                dragging && "scale-105",
               )}
             >
-              <ImagePlus className="size-6" aria-hidden />
+              <ImagePlus className="size-5" aria-hidden />
             </span>
             <span className="space-y-1">
-              <span className="block text-sm font-medium">
-                <span className="text-primary">Click to upload</span> or drag and drop
+              <span className="block text-[13px] font-semibold">
+                <span className="text-info">Click to upload</span> or drag and drop
               </span>
               <span className="block text-xs text-muted-foreground">
                 {IMAGE_RULES.label} · up to {IMAGE_RULES.maxLabel}
