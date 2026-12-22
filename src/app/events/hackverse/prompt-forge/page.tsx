@@ -66,7 +66,7 @@ export default function PromptForgePage() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <GraduationCap className="size-3.5 text-info" aria-hidden />
-                6th, 7th &amp; 8th Semesters
+                1st to 8th Semesters
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <BookOpenCheck className="size-3.5 text-info" aria-hidden />
