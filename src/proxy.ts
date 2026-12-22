@@ -4,7 +4,7 @@ import { ADMIN_COOKIE, verifySessionToken } from "@/lib/admin-session";
 /**
  * Optimistic admin gate: bounce unauthenticated visitors to the login page
  * before any admin route renders. This is a convenience, not the security
- * boundary — pages, route handlers and actions re-check via `requireAdmin()`.
+ * boundary: pages, route handlers and actions re-check via `requireAdmin()`.
  */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
