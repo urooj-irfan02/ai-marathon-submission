@@ -28,6 +28,7 @@ import {
   PROMPT_FORGE_PROGRAMS,
   PROMPT_FORGE_SEMESTERS,
   PROMPT_FORGE_WORD_TARGET,
+  formatSemesterLabel,
   type PromptSlot,
 } from "@/lib/config";
 import { computeScenarioOverlap, countWords } from "@/lib/hackverse-validation";
@@ -47,7 +48,7 @@ export function PromptForgeClient({
   const [studentName, setStudentName] = useState("");
   const [email, setEmail] = useState("");
   const [studentId, setStudentId] = useState("");
-  const [semester, setSemester] = useState<6 | 7 | 8>(7);
+  const [semester, setSemester] = useState<number>(1);
   const [program, setProgram] = useState<string>(PROMPT_FORGE_PROGRAMS[0]);
   const [promptText, setPromptText] = useState("");
   const [showRubric, setShowRubric] = useState(true);
@@ -242,8 +243,8 @@ export function PromptForgeClient({
                   Participant Details
                 </h2>
                 <p className="text-[13px] text-muted-foreground">
-                  Eligible for 6th, 7th, and 8th semester computing students.
-                  One submission per email per slot.
+                  Open to 1st through 8th semester computing students. One
+                  submission per email per slot.
                 </p>
               </div>
             </header>
@@ -304,14 +305,12 @@ export function PromptForgeClient({
                   <select
                     id="pf-semester"
                     value={semester}
-                    onChange={(e) =>
-                      setSemester(Number(e.target.value) as 6 | 7 | 8)
-                    }
+                    onChange={(e) => setSemester(Number(e.target.value))}
                     className="h-8 w-full rounded-[4px] border border-border bg-card px-2 text-[14px] text-foreground outline-none focus-visible:border-2 focus-visible:border-ring"
                   >
                     {PROMPT_FORGE_SEMESTERS.map((sem) => (
                       <option key={sem} value={sem}>
-                        {sem}th Semester
+                        {formatSemesterLabel(sem)}
                       </option>
                     ))}
                   </select>
