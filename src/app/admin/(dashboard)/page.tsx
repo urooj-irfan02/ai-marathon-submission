@@ -78,17 +78,18 @@ async function Dashboard({
   const filtered = Boolean(filters.segment || filters.query);
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="space-y-6">
+      <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-semibold">Submissions</h1>
-          <p className="mt-1 text-muted-foreground">
-            Everything participants have submitted for Segments 2 and 3.
+          <span className="panel-label">AI Computing · AI Marathon Archive</span>
+          <h1 className="mt-1.5 text-[24px] font-bold text-foreground">Submissions</h1>
+          <p className="mt-1 text-[13px] text-muted-foreground">
+            Recorded entries for Prompt Engineering and AI Image Creation &amp; Iteration.
           </p>
         </div>
         <Button asChild variant="brand" size="lg">
           <a href={exportHref} download>
-            <Download data-icon="inline-start" aria-hidden />
+            <Download className="size-4" data-icon="inline-start" aria-hidden />
             Export CSV{filtered ? " (filtered)" : ""}
           </a>
         </Button>
@@ -104,13 +105,13 @@ async function Dashboard({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <nav
             aria-label="Filter by segment"
-            className="flex w-fit items-center gap-1 rounded-xl bg-muted p-1"
+            className="flex w-fit items-center gap-0.5 rounded-[4px] border border-border bg-surface-nested p-0.5"
           >
             {(
               [
                 [null, "All", stats.total],
-                [2, "Segment 2", stats.segment2],
-                [3, "Segment 3", stats.segment3],
+                [2, "1. Prompt Eng.", stats.segment2],
+                [3, "2. Image Creation", stats.segment3],
               ] as [SegmentId | null, string, number][]
             ).map(([segment, label, count]) => {
               const active = filters.segment === segment;
@@ -120,14 +121,14 @@ async function Dashboard({
                   href={adminHref({ ...filters, segment })}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+                    "rounded-[2px] px-2.5 py-1 text-[12px] font-semibold transition-colors duration-100",
                     active
-                      ? "bg-card text-foreground shadow-xs"
-                      : "text-muted-foreground hover:text-foreground",
+                      ? "bg-info/20 text-info"
+                      : "text-muted-foreground hover:bg-surface-floating hover:text-foreground",
                   )}
                 >
                   {label}
-                  <span className="ml-1.5 text-xs text-muted-foreground tabular-nums">
+                  <span className="ml-1.5 font-mono text-[11px] opacity-80 tabular-nums">
                     {count}
                   </span>
                 </Link>
@@ -170,10 +171,10 @@ async function Dashboard({
         {rows.length === 0 ? (
           <EmptyState filtered={filtered} />
         ) : (
-          <div className="overflow-hidden rounded-2xl bg-card shadow-soft ring-1 ring-foreground/8">
+          <div className="overflow-hidden rounded-[4px] border border-border bg-card">
             <Table>
               <TableHeader>
-                <TableRow className="bg-muted/50 hover:bg-muted/50">
+                <TableRow className="bg-surface-nested hover:bg-surface-nested">
                   <TableHead className="w-16 pl-4">Preview</TableHead>
                   <TableHead>Participant</TableHead>
                   <TableHead>Reference</TableHead>
@@ -190,7 +191,7 @@ async function Dashboard({
                 {rows.map((row) => (
                   <TableRow
                     key={row.id}
-                    className="relative cursor-pointer transition-colors hover:bg-accent/40"
+                    className="relative cursor-pointer transition-colors duration-100 hover:bg-surface-floating"
                   >
                     <TableCell className="pl-4">
                       {row.thumbnail ? (
@@ -201,18 +202,18 @@ async function Dashboard({
                           height={row.thumbnail.height}
                           alt=""
                           sizes="48px"
-                          className="size-12 rounded-lg object-cover ring-1 ring-foreground/10"
+                          className="size-10 rounded-[2px] border border-border object-cover"
                         />
                       ) : (
-                        <div className="flex size-12 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                          <Images className="size-5" aria-hidden />
+                        <div className="flex size-10 items-center justify-center rounded-[2px] border border-border bg-surface-nested text-muted-foreground">
+                          <Images className="size-4" aria-hidden />
                         </div>
                       )}
                     </TableCell>
                     <TableCell>
                       <Link
                         href={`/admin/submissions/${row.id}`}
-                        className="font-medium outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring"
+                        className="font-semibold text-foreground outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring"
                       >
                         {row.studentName}
                       </Link>
@@ -225,7 +226,9 @@ async function Dashboard({
                       {row.studentId}
                     </TableCell>
                     <TableCell>
-                      <Badge variant="secondary">{`S${row.segment}`}</Badge>
+                      <Badge variant="info">
+                        {row.segment === 2 ? "01 Prompt" : "02 Image"}
+                      </Badge>
                     </TableCell>
                     <TableCell className="hidden text-right tabular-nums sm:table-cell">
                       {row.itemCount}
@@ -304,8 +307,8 @@ async function Dashboard({
 function StatsRow({ stats }: { stats: DashboardStats }) {
   const cards = [
     { label: "Total submissions", value: stats.total, icon: Inbox },
-    { label: "Segment 2", value: stats.segment2, icon: PenLine },
-    { label: "Segment 3", value: stats.segment3, icon: Layers },
+    { label: "Prompt Engineering", value: stats.segment2, icon: PenLine },
+    { label: "Image Creation", value: stats.segment3, icon: Layers },
     { label: "Participants", value: stats.participants, icon: Users },
     { label: "Images uploaded", value: stats.images, icon: Images },
     { label: "Last 24 hours", value: stats.last24Hours, icon: Clock },
@@ -316,15 +319,13 @@ function StatsRow({ stats }: { stats: DashboardStats }) {
       {cards.map(({ label, value, icon: Icon }) => (
         <div
           key={label}
-          className="rounded-2xl bg-card p-4 shadow-soft ring-1 ring-foreground/8"
+          className="rounded-[4px] border border-border bg-card p-4"
         >
-          <div className="flex items-center justify-between">
-            <dt className="text-sm text-muted-foreground">{label}</dt>
-            <span className="flex size-8 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-              <Icon className="size-4" aria-hidden />
-            </span>
+          <div className="flex items-center justify-between gap-2">
+            <dt className="panel-label">{label}</dt>
+            <Icon className="size-3.5 shrink-0 text-info" aria-hidden />
           </div>
-          <dd className="mt-3 text-3xl font-semibold tracking-tight tabular-nums">
+          <dd className="mt-2.5 font-mono text-[24px] font-bold tracking-tight text-foreground tabular-nums">
             {value.toLocaleString("en-US")}
           </dd>
         </div>
@@ -335,14 +336,14 @@ function StatsRow({ stats }: { stats: DashboardStats }) {
 
 function EmptyState({ filtered }: { filtered: boolean }) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-dashed bg-card/60 px-6 py-16 text-center">
-      <span className="flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
-        <Inbox className="size-7" aria-hidden />
+    <div className="flex flex-col items-center rounded-[4px] border border-dashed border-border bg-card px-6 py-16 text-center">
+      <span className="flex size-12 items-center justify-center rounded-[4px] border border-border bg-surface-nested text-info">
+        <Inbox className="size-6" aria-hidden />
       </span>
-      <h3 className="mt-5 text-lg font-semibold">
+      <h3 className="mt-4 text-[16px] font-bold text-foreground">
         {filtered ? "No matching submissions" : "No submissions yet"}
       </h3>
-      <p className="mt-1.5 max-w-sm text-sm text-muted-foreground">
+      <p className="mt-1 max-w-sm text-[13px] text-muted-foreground">
         {filtered
           ? "Try a different search term or clear the segment filter."
           : "Entries will appear here as soon as participants start submitting."}
@@ -368,10 +369,10 @@ function DashboardSkeleton() {
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {Array.from({ length: 6 }, (_, i) => (
-          <Skeleton key={i} className="h-28 rounded-2xl" />
+          <Skeleton key={i} className="h-24 rounded-[4px]" />
         ))}
       </div>
-      <Skeleton className="h-[28rem] rounded-2xl" />
+      <Skeleton className="h-[28rem] rounded-[4px]" />
     </div>
   );
 }
