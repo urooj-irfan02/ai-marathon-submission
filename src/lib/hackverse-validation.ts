@@ -141,9 +141,11 @@ export const promptForgeSchema = z.object({
     .max(254, "Email address is too long")
     .regex(EMAIL_RE, "Enter a valid email address"),
   studentId: requiredText("Student ID / registration number", 50, 2),
-  semester: z.union([z.literal(6), z.literal(7), z.literal(8)], {
-    error: "Only 6th, 7th, and 8th semester students are eligible",
-  }),
+  semester: z
+    .number({ error: "Select a valid semester (1 to 8)" })
+    .int("Select a valid semester (1 to 8)")
+    .min(1, "Semester must be between 1 and 8")
+    .max(8, "Semester must be between 1 and 8"),
   program: z.enum(PROMPT_FORGE_PROGRAMS, {
     error: "Please select your degree program",
   }),
