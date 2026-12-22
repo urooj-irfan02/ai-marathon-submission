@@ -28,7 +28,7 @@ export const imageAssetSchema = z.object(
   {
     publicId: z.string().min(1).max(300),
     version: z.number().int().positive(),
-    /** Cloudinary's response signature — lets the server prove the upload is genuine. */
+    /** Cloudinary's response signature, used by the server to verify the upload is genuine. */
     signature: z.string().min(16).max(128),
     format: z.enum(IMAGE_RULES.formats),
     width: z.number().int().positive().max(100_000),
