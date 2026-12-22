@@ -48,7 +48,7 @@ export default function PromptForgePage() {
             aria-hidden
             className="bg-grid mask-fade pointer-events-none absolute inset-0 opacity-75"
           />
-          <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
+          <div className="relative mx-auto w-[95%] 2xl:max-w-[1440px] py-10 sm:py-12">
             <div className="flex flex-wrap items-center gap-2">
               <span className="panel-label">Hackverse · Segment 2</span>
               <Badge variant="info">NSCT Part B Format</Badge>
@@ -76,7 +76,7 @@ export default function PromptForgePage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+        <section className="mx-auto w-[95%] 2xl:max-w-[1440px] py-8 sm:py-10">
           <Suspense
             fallback={
               <div className="space-y-4">
