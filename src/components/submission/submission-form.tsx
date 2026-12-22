@@ -83,16 +83,16 @@ function SectionCard({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-3xl bg-card p-5 shadow-soft ring-1 ring-foreground/8 sm:p-8">
-      <header className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-        <div className="flex items-start gap-3.5">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-            <Icon className="size-5" aria-hidden />
+    <section className="rounded-[4px] border border-border bg-card p-5 sm:p-6">
+      <header className="mb-5 flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+        <div className="flex items-start gap-3">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-[4px] border border-border bg-surface-nested text-info">
+            <Icon className="size-4" aria-hidden />
           </span>
           <div>
-            <h2 className="text-lg font-semibold">{title}</h2>
+            <h2 className="text-[16px] font-bold text-foreground">{title}</h2>
             {description && (
-              <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>
+              <p className="mt-0.5 text-[13px] text-muted-foreground">{description}</p>
             )}
           </div>
         </div>
@@ -419,18 +419,18 @@ export function SubmissionForm({ segmentId }: { segmentId: SegmentId }) {
                 key={field.id}
                 aria-labelledby={titleId}
                 className={cn(
-                  "min-w-0 rounded-2xl border bg-background/60 p-4 transition-colors sm:p-6",
-                  complete && "border-success/30",
+                  "min-w-0 rounded-[4px] border border-border bg-surface-nested p-4 transition-colors duration-100 sm:p-5",
+                  complete && "border-success/50",
                 )}
               >
-                <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <span
                       className={cn(
-                        "flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-colors",
+                        "flex size-7 shrink-0 items-center justify-center rounded-[4px] font-mono text-[12px] font-semibold transition-colors duration-100",
                         complete
                           ? "bg-success text-success-foreground"
-                          : "bg-brand-gradient text-white",
+                          : "bg-primary text-primary-foreground",
                       )}
                       aria-hidden
                     >
@@ -505,7 +505,7 @@ export function SubmissionForm({ segmentId }: { segmentId: SegmentId }) {
             type="button"
             variant="outline"
             size="xl"
-            className="w-full border-2 border-dashed bg-transparent text-primary hover:border-primary/50 hover:bg-accent/50"
+            className="w-full border border-dashed border-border bg-transparent text-info hover:border-info/60 hover:bg-info/10"
             disabled={fields.length >= MAX_ITEMS}
             onClick={() => append(emptyItem())}
           >
@@ -520,7 +520,7 @@ export function SubmissionForm({ segmentId }: { segmentId: SegmentId }) {
         </div>
       </SectionCard>
 
-      <div className="flex flex-col gap-3 rounded-2xl bg-card p-4 shadow-soft ring-1 ring-foreground/10 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <div className="flex flex-col gap-3 rounded-[4px] border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="flex items-center gap-2 text-sm text-muted-foreground" aria-live="polite">
           {uploading ? (
             <>
