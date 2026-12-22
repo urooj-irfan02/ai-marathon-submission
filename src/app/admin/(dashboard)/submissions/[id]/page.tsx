@@ -53,13 +53,13 @@ async function Detail({
 
   return (
     <article className="space-y-6">
-      <header className="rounded-3xl bg-card p-6 shadow-soft ring-1 ring-foreground/8 sm:p-8">
+      <header className="rounded-[4px] border border-border bg-card p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <Badge variant="secondary" className="h-6 px-2.5">
-              {segment.title}
+            <Badge variant="info" className="h-6 px-2.5">
+              AI Marathon · {segment.title}
             </Badge>
-            <h1 className="mt-3 text-3xl font-semibold">{submission.studentName}</h1>
+            <h1 className="mt-3 text-[24px] font-bold text-foreground">{submission.studentName}</h1>
             <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
               <span className="font-mono">{submission.referenceId}</span>
               <span aria-hidden>·</span>
@@ -98,13 +98,13 @@ async function Detail({
 
       <section
         aria-labelledby="scenario-heading"
-        className="rounded-3xl bg-card p-6 shadow-soft ring-1 ring-foreground/8 sm:p-8"
+        className="rounded-[4px] border border-border bg-card p-5 sm:p-6"
       >
         <div className="flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-            <ScrollText className="size-4.5" aria-hidden />
+          <span className="flex size-8 items-center justify-center rounded-[4px] border border-border bg-surface-nested text-info">
+            <ScrollText className="size-4" aria-hidden />
           </span>
-          <h2 id="scenario-heading" className="text-lg font-semibold">
+          <h2 id="scenario-heading" className="text-[16px] font-bold text-foreground">
             Scenario
           </h2>
         </div>
@@ -113,9 +113,9 @@ async function Detail({
 
       <section aria-labelledby="items-heading" className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 id="items-heading" className="text-lg font-semibold">
+          <h2 id="items-heading" className="text-[16px] font-bold text-foreground">
             {submission.segment === 2 ? "Prompts & images" : "Iterations"}
-            <span className="ml-2 text-sm font-normal text-muted-foreground">
+            <span className="ml-2 font-mono text-[13px] font-normal text-muted-foreground">
               {submission.items.length}
             </span>
           </h2>
@@ -126,14 +126,14 @@ async function Detail({
           return (
             <div
               key={item.position}
-              className="grid gap-0 overflow-hidden rounded-3xl bg-card shadow-soft ring-1 ring-foreground/8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+              className="grid gap-0 overflow-hidden rounded-[4px] border border-border bg-card lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
             >
-              <div className="relative bg-muted/60 p-4 sm:p-6">
+              <div className="relative bg-surface-nested p-4 sm:p-5">
                 <a
                   href={item.imageUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="group block overflow-hidden rounded-xl ring-1 ring-foreground/10 transition hover:ring-primary/40"
+                  className="group block overflow-hidden rounded-[4px] border border-border transition-colors duration-100 hover:border-info"
                   aria-label={`Open ${copy.imageLabel.toLowerCase()} at full size`}
                 >
                   <CloudinaryImage
@@ -146,7 +146,7 @@ async function Detail({
                   />
                 </a>
                 <p className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-                  <span className="tabular-nums">
+                  <span className="font-mono tabular-nums">
                     {item.imageWidth}×{item.imageHeight} ·{" "}
                     {item.imageFormat.toUpperCase()} · {formatBytes(item.imageBytes)}
                   </span>
@@ -154,7 +154,7 @@ async function Detail({
                     href={item.imageUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                    className="inline-flex items-center gap-1 font-semibold text-info hover:underline"
                   >
                     Open original
                     <ExternalLink className="size-3" aria-hidden />
@@ -209,9 +209,9 @@ function InfoRow({
 function DetailSkeleton() {
   return (
     <div className="space-y-6" aria-busy="true" aria-label="Loading submission">
-      <Skeleton className="h-52 rounded-3xl" />
-      <Skeleton className="h-40 rounded-3xl" />
-      <Skeleton className="h-96 rounded-3xl" />
+      <Skeleton className="h-52 rounded-[4px]" />
+      <Skeleton className="h-40 rounded-[4px]" />
+      <Skeleton className="h-96 rounded-[4px]" />
     </div>
   );
 }
