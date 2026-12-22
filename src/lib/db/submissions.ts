@@ -78,7 +78,7 @@ export interface NewSubmission {
 /*  Helpers                                                                    */
 /* -------------------------------------------------------------------------- */
 
-// No 0/O/1/I/L — reference IDs get read aloud and typed by hand.
+// No 0/O/1/I/L because reference IDs get read aloud and typed by hand.
 const REFERENCE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
 function generateReferenceId(segment: SegmentId) {
