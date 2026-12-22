@@ -1,6 +1,6 @@
 /**
  * Database schema. Every statement is idempotent (`IF NOT EXISTS`) so it is
- * safe to run repeatedly — see `ensureSchema()` in ./client.ts.
+ * safe to run repeatedly. See `ensureSchema()` in ./client.ts.
  */
 export const SCHEMA_STATEMENTS: string[] = [
   `CREATE TABLE IF NOT EXISTS submissions (
@@ -31,6 +31,81 @@ export const SCHEMA_STATEMENTS: string[] = [
     image_bytes      integer  NOT NULL,
     CONSTRAINT submission_items_position_key UNIQUE (submission_id, position)
   )`,
+
+  /* Hackverse live control settings (single row, id = 1) */
+  `CREATE TABLE IF NOT EXISTS event_settings (
+    id                  smallint    PRIMARY KEY CHECK (id = 1),
+    hackathon_phase     text        NOT NULL DEFAULT 'closed'
+                        CHECK (hackathon_phase IN ('closed', 'phase1', 'phase2')),
+    prompt_forge_open   boolean     NOT NULL DEFAULT false,
+    active_prompt_slot  smallint    NOT NULL DEFAULT 1
+                        CHECK (active_prompt_slot IN (1, 2, 3)),
+    slot_1_title        text        NOT NULL DEFAULT 'Slot 1 Scenario',
+    slot_1_scenario     text        NOT NULL DEFAULT 'The organizer has not published the Slot 1 scenario yet. Please wait for the announcement.',
+    slot_2_title        text        NOT NULL DEFAULT 'Slot 2 Scenario',
+    slot_2_scenario     text        NOT NULL DEFAULT 'The organizer has not published the Slot 2 scenario yet. Please wait for the announcement.',
+    slot_3_title        text        NOT NULL DEFAULT 'Slot 3 Scenario',
+    slot_3_scenario     text        NOT NULL DEFAULT 'The organizer has not published the Slot 3 scenario yet. Please wait for the announcement.',
+    updated_at          timestamptz NOT NULL DEFAULT now()
+  )`,
+  `INSERT INTO event_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING`,
+
+  /* Hackverse Segment 1: Solo AI Hackathon (Phase 1 INSERT, Phase 2 UPDATE/PATCH) */
+  `CREATE TABLE IF NOT EXISTS hackathon_submissions (
+    id                         uuid PRIMARY KEY,
+    reference_id               text        NOT NULL UNIQUE,
+    student_name               text        NOT NULL,
+    email                      text        NOT NULL,
+    student_id                 text        NOT NULL,
+    domain                     text        NOT NULL,
+    problem_title              text        NOT NULL,
+    problem_statement          text        NOT NULL,
+    ai_usage_plan              text        NOT NULL,
+    phase1_submitted_at        timestamptz NOT NULL DEFAULT now(),
+    project_title              text,
+    solution_summary           text,
+    ai_implementation_details  text,
+    repo_url                   text,
+    source_zip_url             text,
+    source_zip_public_id       text,
+    source_zip_name            text,
+    source_zip_bytes           integer,
+    demo_url                   text,
+    presentation_url           text,
+    phase2_submitted_at        timestamptz,
+    updated_at                 timestamptz NOT NULL DEFAULT now()
+  )`,
+  `ALTER TABLE hackathon_submissions ADD COLUMN IF NOT EXISTS source_zip_url text`,
+  `ALTER TABLE hackathon_submissions ADD COLUMN IF NOT EXISTS source_zip_public_id text`,
+  `ALTER TABLE hackathon_submissions ADD COLUMN IF NOT EXISTS source_zip_name text`,
+  `ALTER TABLE hackathon_submissions ADD COLUMN IF NOT EXISTS source_zip_bytes integer`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS hackathon_submissions_email_key
+     ON hackathon_submissions (lower(email))`,
+  `CREATE INDEX IF NOT EXISTS hackathon_submissions_created_at_idx
+     ON hackathon_submissions (phase1_submitted_at DESC)`,
+
+  /* Hackverse Segment 2: Prompt Forge (NSCT-aligned, 3 slots) */
+  `CREATE TABLE IF NOT EXISTS prompt_forge_submissions (
+    id                       uuid PRIMARY KEY,
+    reference_id             text        NOT NULL UNIQUE,
+    slot                     smallint    NOT NULL CHECK (slot IN (1, 2, 3)),
+    scenario_title_snapshot  text        NOT NULL,
+    scenario_text_snapshot   text        NOT NULL,
+    student_name             text        NOT NULL,
+    email                    text        NOT NULL,
+    student_id               text        NOT NULL,
+    semester                 smallint    NOT NULL CHECK (semester IN (6, 7, 8)),
+    program                  text        NOT NULL,
+    prompt_text              text        NOT NULL,
+    word_count               integer     NOT NULL,
+    similarity_percent       smallint    NOT NULL DEFAULT 0,
+    similarity_flag          boolean     NOT NULL DEFAULT false,
+    created_at               timestamptz NOT NULL DEFAULT now()
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS prompt_forge_slot_email_key
+     ON prompt_forge_submissions (slot, lower(email))`,
+  `CREATE INDEX IF NOT EXISTS prompt_forge_created_at_idx
+     ON prompt_forge_submissions (created_at DESC)`,
 ];
 
 /**
