@@ -1,7 +1,7 @@
 "use server";
 
 import { verifyUploadedAsset } from "@/lib/cloudinary";
-import { segmentFromNumber } from "@/lib/config";
+import { SUBMISSIONS_OPEN, segmentFromNumber } from "@/lib/config";
 import { DuplicateSubmissionError, createSubmission } from "@/lib/db/submissions";
 import { ConfigError } from "@/lib/env";
 import {
@@ -18,6 +18,13 @@ export async function submitEntry(
   segmentInput: number,
   input: unknown,
 ): Promise<SubmitResult> {
+  if (!SUBMISSIONS_OPEN) {
+    return {
+      ok: false,
+      message: "Submissions for AI Marathon are closed.",
+    };
+  }
+
   const segment = segmentFromNumber(segmentInput);
   if (!segment) return { ok: false, message: "Unknown competition segment." };
 
