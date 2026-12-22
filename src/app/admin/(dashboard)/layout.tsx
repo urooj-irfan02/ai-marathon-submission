@@ -16,7 +16,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <>
       <header className="sticky top-0 z-40 h-13 border-b border-border bg-card/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-full w-[95%] 2xl:max-w-[1440px] items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Logo showSubtitle />
             <Badge variant="info" className="hidden sm:inline-flex">
@@ -48,7 +48,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto w-[95%] 2xl:max-w-[1440px] flex-1 py-6 sm:py-8">
         {children}
       </main>
     </>
