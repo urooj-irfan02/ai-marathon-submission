@@ -62,7 +62,7 @@ export interface PromptForgeSubmissionRow {
   studentName: string;
   email: string;
   studentId: string;
-  semester: 6 | 7 | 8;
+  semester: number;
   program: string;
   promptText: string;
   wordCount: number;
@@ -190,7 +190,7 @@ function mapPromptForgeRow(
     studentName: row.student_name as string,
     email: row.email as string,
     studentId: row.student_id as string,
-    semester: Number(row.semester) as 6 | 7 | 8,
+    semester: Number(row.semester),
     program: row.program as string,
     promptText: row.prompt_text as string,
     wordCount: Number(row.word_count),
