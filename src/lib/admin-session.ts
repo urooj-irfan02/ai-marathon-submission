@@ -5,13 +5,13 @@
  * `proxy.ts` and in Server Components / Actions. (Deliberately does not import
  * `server-only` or `@/lib/env`, which proxy cannot rely on.)
  *
- * Credentials come from env vars — there is no user table:
+ * Credentials come from env vars (there is no user table):
  *   ADMIN_EMAIL, ADMIN_PASSWORD            (required to enable admin login)
  *   ADMIN_SESSION_SECRET                   (optional; defaults to a key derived
  *                                           from the credentials)
  */
 
-export const ADMIN_COOKIE = "ai_marathon_admin";
+export const ADMIN_COOKIE = "ai_computing_admin";
 export const SESSION_SECONDS = 60 * 60 * 8; // 8 hours
 
 const encoder = new TextEncoder();
@@ -32,7 +32,7 @@ function readConfig(): AdminConfig | null {
     password,
     secret:
       process.env.ADMIN_SESSION_SECRET ||
-      `ai-marathon-admin-session\n${email}\n${password}`,
+      `ai-computing-admin-session\n${email}\n${password}`,
   };
 }
 
