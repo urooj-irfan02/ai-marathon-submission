@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createUploadTicket } from "@/lib/cloudinary";
+import { SUBMISSIONS_OPEN } from "@/lib/config";
 import { ConfigError } from "@/lib/env";
 import { signRequestSchema } from "@/lib/validation";
 
@@ -10,6 +11,13 @@ const NO_STORE = { "Cache-Control": "no-store" };
  * straight to Cloudinary; the API secret never leaves the server.
  */
 export async function POST(request: Request) {
+  if (!SUBMISSIONS_OPEN) {
+    return NextResponse.json(
+      { error: "Submissions are closed." },
+      { status: 403, headers: NO_STORE },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
