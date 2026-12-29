@@ -72,7 +72,7 @@ export default function AiHackathonPage() {
           <div className="relative mx-auto w-[95%] 2xl:max-w-[1440px] py-10 sm:py-12">
             <div className="flex flex-wrap items-center gap-2">
               <span className="panel-label">Hackverse · Segment 1</span>
-              <Badge variant="default">Live Today</Badge>
+              <Badge variant="warning">Completed · Closed</Badge>
             </div>
             <h1 className="mt-3 text-[26px] leading-tight font-bold text-foreground sm:text-[32px]">
               AI Hackathon (Solo)
