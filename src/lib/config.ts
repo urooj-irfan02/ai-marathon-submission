@@ -274,10 +274,10 @@ export const HACKVERSE = {
   id: "hackverse",
   title: "Hackverse",
   category: "Hackathon",
-  status: "open",
-  statusLabel: "Live Today",
+  status: "closed" as const,
+  statusLabel: "Closed",
   summary:
-    "A live campus competition at Indus University featuring a 3-hour solo AI Hackathon (two-phase build with locked problem statements) and Prompt Forge, an NSCT-aligned prompt engineering contest across 3 slots.",
+    "A completed campus competition at Indus University featuring a 3-hour solo AI Hackathon (two-phase build with locked problem statements) and Prompt Forge, an NSCT-aligned prompt engineering contest across 3 slots.",
   host: "AI Computing Society",
   location: "Indus University",
   segments: {
@@ -300,6 +300,103 @@ export const HACKVERSE = {
   },
 } as const;
 
+/* -------------------------------------------------------------------------- */
+/*  IDEAFEST 2027 Configuration                                               */
+/* -------------------------------------------------------------------------- */
+
+export const IDEAFEST_CATEGORIES = [
+  "AI-Powered Application",
+  "Web / Mobile Application",
+  "Data Science & Machine Learning",
+  "Software & Systems Solution",
+  "Cybersecurity & IoT",
+  "Other Computing Project",
+] as const;
+
+export const IDEAFEST_SDGS = [
+  "SDG 1: No Poverty",
+  "SDG 2: Zero Hunger",
+  "SDG 3: Good Health and Well-being",
+  "SDG 4: Quality Education",
+  "SDG 5: Gender Equality",
+  "SDG 6: Clean Water and Sanitation",
+  "SDG 7: Affordable and Clean Energy",
+  "SDG 8: Decent Work and Economic Growth",
+  "SDG 9: Industry, Innovation and Infrastructure",
+  "SDG 10: Reduced Inequalities",
+  "SDG 11: Sustainable Cities and Communities",
+  "SDG 12: Responsible Consumption and Production",
+  "SDG 13: Climate Action",
+  "SDG 16: Peace, Justice and Strong Institutions",
+  "SDG 17: Partnerships for the Goals",
+] as const;
+
+export const IDEAFEST_PAYMENT_METHODS = [
+  "Easypaisa",
+  "JazzCash",
+  "Bank Transfer",
+  "Other",
+] as const;
+
+export const IDEAFEST_PAYMENT_DETAILS = {
+  method: "Easypaisa",
+  accountTitle: "Emaan",
+  accountNumber: "03060049380",
+  amount: "PKR 500 per group",
+  qrImage: "/payment.png",
+  defaultInstructions:
+    "Send PKR 500 per group to Easypaisa account 03060049380 (Account Title: Emaan) or scan the QR code. Enter the Transaction ID below and upload a clear payment screenshot.",
+} as const;
+
+export const IDEAFEST_EVALUATION = [
+  { criteria: "Problem Relevance", marks: 15 },
+  { criteria: "Innovation and Creativity", marks: 15 },
+  { criteria: "Technical Implementation", marks: 20 },
+  { criteria: "Feasibility", marks: 15 },
+  { criteria: "Social Impact and SDG Alignment", marks: 15 },
+  { criteria: "Presentation and Video Quality", marks: 10 },
+  { criteria: "Team Understanding and Q&A", marks: 10 },
+] as const;
+
+export const IDEAFEST = {
+  id: "ideafest-2027",
+  title: "IDEAFEST 2027",
+  tagline: "From Classroom Projects to Real-World Impact",
+  closingLine: "Don't just build a project. Build something that matters!",
+  category: "Competition",
+  status: "upcoming",
+  statusLabel: "Registration Open",
+  date: "Friday, 1 January 2027",
+  time: "10:00 AM to 5:00 PM",
+  venue: "University Auditorium, Indus University",
+  organizer: "Computing AI Society",
+  department: "Computing Department, FEST",
+  participation: "All Computing Department students",
+  teamSize: "2 to 4 members",
+  feeLabel: "PKR 500 per group",
+  feeAmount: 500,
+  href: "/events/ideafest-2027",
+  shortDescription:
+    "IDEAFEST 2027 is a student innovation and project showcase competition organized by the Computing AI Society, Indus University. It provides students with an opportunity to present their completed projects and working prototypes that address real-world challenges through technology and innovation. Participants will demonstrate their ideas, technical implementation, feasibility, and potential social impact, including alignment with the UN Sustainable Development Goals (SDGs).",
+  fullDescription:
+    "IDEAFEST 2027 is an inter-semester innovation and project showcase competition designed to provide Computing Department students with a platform to transform their academic knowledge and classroom projects into meaningful real-world solutions. Participants present completed projects or working prototypes through a short video presentation (2 to 3 minutes), followed by an explanation of the problem being addressed, proposed solution, technical implementation, practical feasibility, and potential contribution towards the United Nations Sustainable Development Goals (SDGs).",
+  highlights: [
+    "Showcase of completed projects and working prototypes.",
+    "AI-powered applications, software solutions, web/mobile applications, and innovative computing projects.",
+    "Real-world problem-solving through technology.",
+    "Short project videos (2 to 3 minutes) and live presentations.",
+    "Evaluation by faculty members.",
+    "Alignment with UN Sustainable Development Goals (SDGs).",
+    "Recognition of outstanding student innovations.",
+  ],
+  awards: [
+    { position: "1st Position", prize: "Cash Prize + Shield + Winner Certificate" },
+    { position: "2nd Position", prize: "Cash Prize + Shield + Winner Certificate" },
+    { position: "3rd Position", prize: "Cash Prize + Shield + Winner Certificate" },
+    { position: "All Teams", prize: "Participation Certificates" },
+  ],
+} as const;
+
 export interface SocietyEvent {
   id: string;
   title: string;
@@ -313,6 +410,17 @@ export interface SocietyEvent {
 }
 
 export const EVENTS: SocietyEvent[] = [
+  {
+    id: "ideafest-2027",
+    title: IDEAFEST.title,
+    category: "Competition",
+    status: "upcoming",
+    statusLabel: IDEAFEST.statusLabel,
+    summary: IDEAFEST.shortDescription,
+    host: IDEAFEST.organizer,
+    location: IDEAFEST.venue,
+    segmentIds: [],
+  },
   {
     id: "hackverse",
     title: HACKVERSE.title,
