@@ -215,3 +215,75 @@ export async function deleteRawZipAsset(publicId: string | null | undefined) {
     ),
   ]);
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Payment Screenshot Uploads (IDEAFEST 2027)                                */
+/* -------------------------------------------------------------------------- */
+
+export const IDEAFEST_PAYMENT_FOLDER = "ideafest-2027/payments";
+
+export function createIdeafestPaymentTicket(): UploadTicket {
+  const { cloudName, apiKey, apiSecret } = env.cloudinary;
+  const paramsToSign = {
+    allowed_formats: IMAGE_RULES.formats.join(","),
+    asset_folder: IDEAFEST_PAYMENT_FOLDER,
+    public_id: `${IDEAFEST_PAYMENT_FOLDER}/${randomBytes(10).toString("hex")}`,
+    timestamp: Math.round(Date.now() / 1000),
+  };
+
+  const signature = cloudinary.utils.api_sign_request(paramsToSign, apiSecret);
+
+  return {
+    uploadUrl: `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+    fields: {
+      ...Object.fromEntries(
+        Object.entries(paramsToSign).map(([key, value]) => [key, String(value)]),
+      ),
+      api_key: apiKey,
+      signature,
+    },
+  };
+}
+
+export function verifyIdeafestPaymentAsset(asset: ImageAsset): string | null {
+  const { cloudName, apiSecret } = env.cloudinary;
+
+  if (!asset.publicId.startsWith(`${IDEAFEST_PAYMENT_FOLDER}/`)) {
+    return null;
+  }
+
+  const payload = `public_id=${asset.publicId}&version=${asset.version}${apiSecret}`;
+  const valid = (["sha1", "sha256"] as const).some((algorithm) =>
+    safeEqual(asset.signature, createHash(algorithm).update(payload).digest("hex")),
+  );
+  if (!valid) return null;
+
+  return `https://res.cloudinary.com/${cloudName}/image/upload/v${asset.version}/${asset.publicId}.${asset.format}`;
+}
+
+export async function deleteIdeafestPaymentAsset(
+  publicId: string | null | undefined,
+) {
+  if (!publicId || !publicId.startsWith(`${IDEAFEST_PAYMENT_FOLDER}/`)) return;
+  const { cloudName, apiKey, apiSecret } = env.cloudinary;
+  cloudinary.config({
+    cloud_name: cloudName,
+    api_key: apiKey,
+    api_secret: apiSecret,
+    secure: true,
+  });
+
+  await Promise.race([
+    cloudinary.api.delete_resources([publicId], {
+      resource_type: "image",
+      type: "upload",
+      invalidate: true,
+    }),
+    new Promise<never>((_, reject) =>
+      setTimeout(
+        () => reject(new Error("Cloudinary payment screenshot delete timed out")),
+        15_000,
+      ),
+    ),
+  ]);
+}
