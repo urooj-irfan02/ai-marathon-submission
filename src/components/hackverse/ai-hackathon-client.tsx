@@ -272,7 +272,7 @@ function Phase1Form() {
               id="hk-domain"
               value={domain}
               onChange={(e) => setDomain(e.target.value)}
-              className="h-9 w-full rounded-[4px] border border-border bg-card px-2.5 text-[14px] text-foreground transition-colors duration-100 outline-none focus-visible:border-2 focus-visible:border-ring"
+              className="h-10 w-full rounded-[4px] border border-border bg-card px-2.5 text-[16px] text-foreground transition-colors duration-100 outline-none focus-visible:border-2 focus-visible:border-ring md:h-9 md:text-[14px]"
             >
               {HACKATHON_DOMAINS.map((item) => (
                 <option key={item} value={item}>
@@ -495,23 +495,23 @@ function Phase2Form() {
         </p>
 
         <dl className="mx-auto mt-6 max-w-lg divide-y divide-border rounded-[4px] border border-border bg-surface-nested text-left text-[13px]">
-          <div className="flex justify-between gap-4 px-4 py-2.5">
+          <div className="flex flex-col gap-0.5 px-4 py-2.5 sm:flex-row sm:justify-between sm:gap-4">
             <dt className="text-muted-foreground">Domain</dt>
-            <dd className="font-semibold text-foreground">{savedRecord.domain}</dd>
+            <dd className="font-semibold text-foreground sm:text-right">{savedRecord.domain}</dd>
           </div>
-          <div className="flex justify-between gap-4 px-4 py-2.5">
+          <div className="flex flex-col gap-0.5 px-4 py-2.5 sm:flex-row sm:justify-between sm:gap-4">
             <dt className="text-muted-foreground">Locked Problem</dt>
-            <dd className="font-semibold text-foreground">
+            <dd className="font-semibold break-words text-foreground sm:text-right">
               {savedRecord.problemTitle}
             </dd>
           </div>
-          <div className="flex justify-between gap-4 px-4 py-2.5">
+          <div className="flex flex-col gap-0.5 px-4 py-2.5 sm:flex-row sm:justify-between sm:gap-4">
             <dt className="text-muted-foreground">Project Title</dt>
-            <dd className="font-semibold text-foreground">
+            <dd className="font-semibold break-words text-foreground sm:text-right">
               {savedRecord.projectTitle}
             </dd>
           </div>
-          <div className="flex justify-between gap-4 px-4 py-2.5">
+          <div className="flex flex-col gap-0.5 px-4 py-2.5 sm:flex-row sm:justify-between sm:gap-4">
             <dt className="text-muted-foreground">Source Code</dt>
             <dd className="flex flex-wrap justify-end gap-3">
               {savedRecord.sourceZipUrl && (
