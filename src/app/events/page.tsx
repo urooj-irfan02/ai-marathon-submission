@@ -10,7 +10,7 @@ import { SOCIETY } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Events",
-  description: `Browse AI and technology events organized by ${SOCIETY.fullName} at ${SOCIETY.university}, including the AI Marathon hackathon archive.`,
+  description: `Browse AI and technology events organized by ${SOCIETY.fullName} at ${SOCIETY.university}, including upcoming IDEAFEST 2027 and completed competitions.`,
 };
 
 export default function EventsPage() {
@@ -53,18 +53,18 @@ export default function EventsPage() {
             <div className="mt-5 flex flex-wrap items-center gap-4 font-mono text-[12px] text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
                 <CalendarDays className="size-3.5 text-primary" aria-hidden />
-                1 Live Event (Hackverse)
+                1 Upcoming Event (IDEAFEST 2027)
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Layers className="size-3.5 text-info" aria-hidden />
-                1 Archived Hackathon (AI Marathon)
+                Hackverse &amp; AI Marathon
               </span>
             </div>
           </div>
         </section>
 
         <section className="mx-auto w-[95%] 2xl:max-w-[1440px] py-8 sm:py-10">
-          <EventsTabs defaultTab="hackverse" />
+          <EventsTabs defaultTab="upcoming" />
         </section>
       </main>
 
