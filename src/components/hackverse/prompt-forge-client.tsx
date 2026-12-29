@@ -295,7 +295,7 @@ export function PromptForgeClient({
                 />
               </Field>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <Field
                   id="pf-semester"
                   label="Semester"
@@ -306,7 +306,7 @@ export function PromptForgeClient({
                     id="pf-semester"
                     value={semester}
                     onChange={(e) => setSemester(Number(e.target.value))}
-                    className="h-8 w-full rounded-[4px] border border-border bg-card px-2 text-[14px] text-foreground outline-none focus-visible:border-2 focus-visible:border-ring"
+                    className="h-10 w-full rounded-[4px] border border-border bg-card px-2.5 text-[16px] text-foreground outline-none focus-visible:border-2 focus-visible:border-ring md:h-9 md:text-[14px]"
                   >
                     {PROMPT_FORGE_SEMESTERS.map((sem) => (
                       <option key={sem} value={sem}>
@@ -326,7 +326,7 @@ export function PromptForgeClient({
                     id="pf-program"
                     value={program}
                     onChange={(e) => setProgram(e.target.value)}
-                    className="h-8 w-full rounded-[4px] border border-border bg-card px-2 text-[14px] text-foreground outline-none focus-visible:border-2 focus-visible:border-ring"
+                    className="h-10 w-full rounded-[4px] border border-border bg-card px-2.5 text-[16px] text-foreground outline-none focus-visible:border-2 focus-visible:border-ring md:h-9 md:text-[14px]"
                   >
                     {PROMPT_FORGE_PROGRAMS.map((prog) => (
                       <option key={prog} value={prog}>
@@ -362,7 +362,7 @@ export function PromptForgeClient({
 
             {showRubric && (
               <div className="border-t border-border bg-surface-nested p-4 sm:p-5">
-                <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+                <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                   {NSCT_RUBRIC.map((item) => (
                     <div
                       key={item.code}
