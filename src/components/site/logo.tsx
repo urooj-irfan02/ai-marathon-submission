@@ -71,7 +71,7 @@ export function Logo({
           {SOCIETY.name}
         </span>
         {showSubtitle && (
-          <span className="mt-0.5 text-[10px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">
+          <span className="mt-0.5 hidden text-[10px] font-semibold tracking-[0.06em] text-muted-foreground uppercase min-[360px]:block">
             {SOCIETY.university}
           </span>
         )}
