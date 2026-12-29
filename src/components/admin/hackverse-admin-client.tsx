@@ -509,7 +509,7 @@ export function HackverseAdminClient({
       {/* Submissions Tabs */}
       <section className="overflow-hidden rounded-[4px] border border-border bg-card">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-nested px-4 py-2">
-          <div className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
               onClick={() => setTab("hackathon")}
