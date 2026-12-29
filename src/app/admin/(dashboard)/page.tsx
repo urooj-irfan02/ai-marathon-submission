@@ -81,7 +81,7 @@ async function Dashboard({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="panel-label">AI Computing · AI Marathon Archive</span>
+          <span className="panel-label">AI Computing · AI Marathon (Completed)</span>
           <h1 className="mt-1.5 text-[24px] font-bold text-foreground">Submissions</h1>
           <p className="mt-1 text-[13px] text-muted-foreground">
             Recorded entries for Prompt Engineering and AI Image Creation &amp; Iteration.
