@@ -29,7 +29,7 @@ export default function AdminLoginPage() {
             Admin sign in
           </h1>
           <p className="mt-1 text-[13px] text-muted-foreground">
-            Review event submissions and archived hackathon entries.
+            Review event registrations and completed hackathon submissions.
           </p>
         </div>
 
