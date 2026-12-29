@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,12 +12,22 @@ import {
   Users,
 } from "lucide-react";
 import { EventsTabs } from "@/components/site/events-tabs";
+import { IdeafestPopup } from "@/components/site/ideafest-popup";
 import { LogoMark } from "@/components/site/logo";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SOCIETY } from "@/lib/config";
+import { getIdeafestSettings } from "@/lib/db/ideafest";
+
+async function IdeafestPopupLoader() {
+  const settings = await getIdeafestSettings().catch(() => null);
+  const enabled = Boolean(
+    settings ? settings.popupEnabled && settings.registrationOpen : true,
+  );
+  return <IdeafestPopup enabled={enabled} />;
+}
 
 const FOCUS_AREAS = [
   {
@@ -97,8 +108,8 @@ export default function Home() {
                 Indus University community.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Button asChild variant="brand" size="xl">
+              <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <Button asChild variant="brand" size="xl" className="w-full sm:w-auto">
                   <Link href="#events">
                     Browse Events
                     <ArrowRight
@@ -108,7 +119,7 @@ export default function Home() {
                     />
                   </Link>
                 </Button>
-                <Button asChild variant="outline" size="xl">
+                <Button asChild variant="outline" size="xl" className="w-full sm:w-auto">
                   <Link href="#about">About the Society</Link>
                 </Button>
               </div>
@@ -141,18 +152,20 @@ export default function Home() {
                     </dd>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-muted-foreground">Live Event</dt>
+                    <dt className="text-muted-foreground">Upcoming Event</dt>
                     <dd>
-                      <Badge variant="default">Hackverse</Badge>
+                      <Badge variant="default">IDEAFEST 2027</Badge>
                     </dd>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-muted-foreground">Past Hackathon</dt>
-                    <dd className="font-mono text-foreground">AI Marathon</dd>
+                    <dt className="text-muted-foreground">Completed Events</dt>
+                    <dd className="font-mono text-foreground">
+                      Hackverse, AI Marathon
+                    </dd>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-muted-foreground">Archived Tracks</dt>
-                    <dd className="font-mono text-info">02</dd>
+                    <dt className="text-muted-foreground">Status</dt>
+                    <dd className="font-mono text-info">Open</dd>
                   </div>
                 </dl>
               </div>
@@ -199,18 +212,15 @@ export default function Home() {
                 Events &amp; Hackathons
               </h2>
               <p className="mt-1 text-[14px] text-muted-foreground">
-                Browse events organized by {SOCIETY.fullName}. Open{" "}
+                Browse events organized by {SOCIETY.fullName}. Check{" "}
                 <strong className="font-semibold text-foreground">
-                  Hackverse
+                  Upcoming
                 </strong>{" "}
-                for today&apos;s live competitions, or view{" "}
-                <strong className="font-semibold text-foreground">
-                  AI Marathon
-                </strong>{" "}
-                for our past hackathon archive.
+                for IDEAFEST 2027 registration, or switch tabs for Hackverse and
+                AI Marathon.
               </p>
             </div>
-            <Button asChild variant="outline" size="lg" className="w-fit">
+            <Button asChild variant="outline" size="lg" className="w-full sm:w-fit">
               <Link href="/events">
                 All Events Page
                 <ArrowRight
@@ -222,7 +232,7 @@ export default function Home() {
             </Button>
           </div>
 
-          <EventsTabs defaultTab="hackverse" showPageLink />
+          <EventsTabs defaultTab="upcoming" showPageLink />
         </section>
 
         {/* About / What We Do */}
@@ -276,6 +286,9 @@ export default function Home() {
       </main>
 
       <SiteFooter />
+      <Suspense fallback={null}>
+        <IdeafestPopupLoader />
+      </Suspense>
     </>
   );
 }
