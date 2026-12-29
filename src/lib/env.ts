@@ -42,4 +42,21 @@ export const env = {
       sessionSecret: process.env.ADMIN_SESSION_SECRET || null,
     };
   },
+  /** Optional SMTP settings for auto-emails (defaults to Gmail SSL 465). */
+  get smtp() {
+    const user = process.env.SMTP_USER?.trim() || null;
+    const pass = process.env.SMTP_PASS?.trim() || null;
+    if (!user || !pass) return null;
+    const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
+    const port = Number(process.env.SMTP_PORT?.trim() || "465");
+    const from =
+      process.env.SMTP_FROM?.trim() || `Computing AI Society <${user}>`;
+    return {
+      host,
+      port: Number.isFinite(port) && port > 0 ? port : 465,
+      user,
+      pass,
+      from,
+    };
+  },
 };
