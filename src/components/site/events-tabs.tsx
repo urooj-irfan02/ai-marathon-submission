@@ -6,22 +6,26 @@ import {
   ArrowRight,
   Building2,
   CalendarClock,
+  CalendarDays,
   Check,
   Clock,
   Flame,
   Layers,
   LayoutGrid,
   Lock,
+  MapPin,
   PenLine,
+  Rocket,
   Sparkles,
   Terminal,
   Trophy,
   UserRound,
   Users,
+  Wallet,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { EVENTS, HACKVERSE, SEGMENTS, type SegmentId } from "@/lib/config";
+import { EVENTS, HACKVERSE, IDEAFEST, SEGMENTS, type SegmentId } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 type TabId = "all" | "hackverse" | "ai-marathon" | "upcoming";
@@ -95,7 +99,7 @@ function SegmentPanel({ id }: { id: SegmentId }) {
             Submission Closed
           </Button>
           <p className="text-center font-mono text-[11px] text-muted-foreground">
-            {segment.name} archive, entries are no longer accepted
+            {segment.name} completed, submissions are closed
           </p>
         </div>
       </div>
@@ -104,7 +108,7 @@ function SegmentPanel({ id }: { id: SegmentId }) {
 }
 
 export function EventsTabs({
-  defaultTab = "hackverse",
+  defaultTab = "upcoming",
   showPageLink = false,
 }: {
   defaultTab?: TabId;
@@ -121,9 +125,9 @@ export function EventsTabs({
     icon: typeof Trophy;
   }[] = [
     { id: "all", label: "All Events", count: EVENTS.length, icon: LayoutGrid },
-    { id: "hackverse", label: "Hackverse", count: 2, live: true, icon: Flame },
+    { id: "upcoming", label: "Upcoming", count: 1, live: true, icon: Rocket },
+    { id: "hackverse", label: "Hackverse", count: 2, icon: Flame },
     { id: "ai-marathon", label: "AI Marathon", count: 2, icon: Trophy },
-    { id: "upcoming", label: "Upcoming", count: 0, icon: CalendarClock },
   ];
 
   return (
@@ -168,7 +172,7 @@ export function EventsTabs({
                 {live && (
                   <span
                     className="size-1.5 rounded-full bg-primary"
-                    title="Live today"
+                    title="Registration open"
                     aria-hidden
                   />
                 )}
@@ -216,16 +220,68 @@ export function EventsTabs({
               </span>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              {/* Hackverse Event Card */}
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {/* IDEAFEST 2027 Card */}
               <article className="flex flex-col rounded-[4px] border border-primary/40 bg-surface-nested p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="default" className="gap-1">
-                      <Flame className="size-3" aria-hidden />
-                      Live Today
+                      <Rocket className="size-3" aria-hidden />
+                      Registration Open
                     </Badge>
+                    <Badge variant="info">Upcoming</Badge>
+                  </div>
+                </div>
+
+                <h3 className="mt-4 text-[18px] font-bold text-foreground">
+                  {IDEAFEST.title}
+                </h3>
+                <p className="mt-0.5 text-[12px] font-semibold text-primary-text">
+                  {IDEAFEST.tagline}
+                </p>
+                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                  {IDEAFEST.shortDescription}
+                </p>
+
+                <ul className="mt-4 space-y-1.5 border-t border-border pt-3 text-[12px] text-foreground/90">
+                  <li className="flex items-center gap-2">
+                    <CalendarDays className="size-3.5 text-info" aria-hidden />
+                    {IDEAFEST.date} ({IDEAFEST.time})
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Wallet className="size-3.5 text-info" aria-hidden />
+                    {IDEAFEST.feeLabel} · {IDEAFEST.teamSize}
+                  </li>
+                </ul>
+
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+                  <Button asChild variant="brand" size="lg" className="flex-1 sm:flex-initial">
+                    <Link href="/events/ideafest-2027#register">
+                      Register Team
+                      <ArrowRight className="size-3.5" data-icon="inline-end" aria-hidden />
+                    </Link>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="lg"
+                    className="flex-1 sm:flex-initial"
+                    onClick={() => setActiveTab("upcoming")}
+                  >
+                    Details
+                  </Button>
+                </div>
+              </article>
+
+              {/* Hackverse Event Card */}
+              <article className="flex flex-col rounded-[4px] border border-border bg-surface-nested p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="secondary">{HACKVERSE.category}</Badge>
+                    <Badge variant="warning" className="gap-1">
+                      <Lock className="size-3" aria-hidden />
+                      Submission Closed
+                    </Badge>
                   </div>
                   <span className="font-mono text-[11px] text-muted-foreground">
                     2 SEGMENTS
@@ -241,28 +297,40 @@ export function EventsTabs({
 
                 <ul className="mt-4 space-y-1.5 border-t border-border pt-3 text-[12px] text-foreground/90">
                   <li className="flex items-center gap-2">
-                    <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+                    <span className="size-1.5 rounded-full bg-muted-foreground" aria-hidden />
                     {HACKVERSE.segments.aiHackathon.title} (Solo, 2 Phases)
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+                    <span className="size-1.5 rounded-full bg-muted-foreground" aria-hidden />
                     {HACKVERSE.segments.promptForge.title} (NSCT, 3 Slots)
                   </li>
                 </ul>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2">
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
                   <Button
                     type="button"
-                    variant="brand"
+                    variant="outline"
                     size="lg"
+                    className="flex-1 sm:flex-initial"
                     onClick={() => setActiveTab("hackverse")}
                   >
-                    Open Hackverse
+                    View Segments
                     <ArrowRight
                       className="size-3.5"
                       data-icon="inline-end"
                       aria-hidden
                     />
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="lg"
+                    disabled
+                    aria-disabled="true"
+                    className="flex-1 cursor-not-allowed border border-border bg-muted text-muted-foreground opacity-70 sm:flex-initial"
+                  >
+                    <Lock className="size-3.5" data-icon="inline-start" aria-hidden />
+                    Submission Closed
                   </Button>
                 </div>
               </article>
@@ -300,11 +368,12 @@ export function EventsTabs({
                   </li>
                 </ul>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2">
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
                   <Button
                     type="button"
                     variant="outline"
                     size="lg"
+                    className="flex-1 sm:flex-initial"
                     onClick={() => setActiveTab("ai-marathon")}
                   >
                     View Segments
@@ -320,7 +389,7 @@ export function EventsTabs({
                     size="lg"
                     disabled
                     aria-disabled="true"
-                    className="cursor-not-allowed border border-border bg-muted text-muted-foreground opacity-70"
+                    className="flex-1 cursor-not-allowed border border-border bg-muted text-muted-foreground opacity-70 sm:flex-initial"
                   >
                     <Lock className="size-3.5" data-icon="inline-start" aria-hidden />
                     Submission Closed
@@ -342,12 +411,12 @@ export function EventsTabs({
             <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 lg:flex-row lg:items-center">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="panel-label">Active Event</span>
-                  <Badge variant="default" className="gap-1">
-                    <Flame className="size-3" aria-hidden />
-                    Live Today
-                  </Badge>
+                  <span className="panel-label">Completed Event</span>
                   <Badge variant="secondary">{HACKVERSE.category}</Badge>
+                  <Badge variant="warning" className="gap-1">
+                    <Lock className="size-3" aria-hidden />
+                    Submission Closed
+                  </Badge>
                 </div>
                 <h3 className="mt-2 text-[22px] font-bold text-foreground">
                   {HACKVERSE.title}
@@ -392,12 +461,15 @@ export function EventsTabs({
                     </span>
                     <span className="panel-label">Segment 1</span>
                   </div>
-                  <Badge variant="info">Solo · 2 Phases</Badge>
+                  <Badge variant="outline" className="gap-1 text-muted-foreground">
+                    <Lock className="size-3" aria-hidden />
+                    Closed
+                  </Badge>
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start gap-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-[4px] border border-border bg-card text-primary">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-[4px] border border-border bg-card text-foreground">
                       <Sparkles className="size-4" aria-hidden />
                     </span>
                     <div className="min-w-0">
@@ -447,16 +519,22 @@ export function EventsTabs({
                     </li>
                   </ul>
 
-                  <Button asChild variant="brand" size="lg" className="mt-auto w-full">
-                    <Link href={HACKVERSE.segments.aiHackathon.href}>
-                      Open AI Hackathon Portal
-                      <ArrowRight
-                        className="size-3.5"
-                        data-icon="inline-end"
-                        aria-hidden
-                      />
-                    </Link>
-                  </Button>
+                  <div className="mt-auto space-y-2">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="lg"
+                      disabled
+                      aria-disabled="true"
+                      className="w-full cursor-not-allowed border border-border bg-muted text-muted-foreground opacity-70 hover:bg-muted"
+                    >
+                      <Lock className="size-3.5" data-icon="inline-start" aria-hidden />
+                      Submission Closed
+                    </Button>
+                    <p className="text-center font-mono text-[11px] text-muted-foreground">
+                      Completed event, submissions are closed
+                    </p>
+                  </div>
                 </div>
               </article>
 
@@ -469,12 +547,15 @@ export function EventsTabs({
                     </span>
                     <span className="panel-label">Segment 2</span>
                   </div>
-                  <Badge variant="info">NSCT · 3 Slots</Badge>
+                  <Badge variant="outline" className="gap-1 text-muted-foreground">
+                    <Lock className="size-3" aria-hidden />
+                    Closed
+                  </Badge>
                 </div>
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start gap-3">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-[4px] border border-border bg-card text-primary">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-[4px] border border-border bg-card text-foreground">
                       <Terminal className="size-4" aria-hidden />
                     </span>
                     <div className="min-w-0">
@@ -525,16 +606,22 @@ export function EventsTabs({
                     </li>
                   </ul>
 
-                  <Button asChild variant="default" size="lg" className="mt-auto w-full">
-                    <Link href={HACKVERSE.segments.promptForge.href}>
-                      Open Prompt Forge Portal
-                      <ArrowRight
-                        className="size-3.5"
-                        data-icon="inline-end"
-                        aria-hidden
-                      />
-                    </Link>
-                  </Button>
+                  <div className="mt-auto space-y-2">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="lg"
+                      disabled
+                      aria-disabled="true"
+                      className="w-full cursor-not-allowed border border-border bg-muted text-muted-foreground opacity-70 hover:bg-muted"
+                    >
+                      <Lock className="size-3.5" data-icon="inline-start" aria-hidden />
+                      Submission Closed
+                    </Button>
+                    <p className="text-center font-mono text-[11px] text-muted-foreground">
+                      Completed event, submissions are closed
+                    </p>
+                  </div>
                 </div>
               </article>
             </div>
@@ -551,7 +638,7 @@ export function EventsTabs({
             <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 lg:flex-row lg:items-center">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="panel-label">Past Hackathon</span>
+                  <span className="panel-label">Completed Event</span>
                   <Badge variant="secondary">{aiMarathon.category}</Badge>
                   <Badge variant="warning" className="gap-1">
                     <Lock className="size-3" aria-hidden />
@@ -602,33 +689,110 @@ export function EventsTabs({
             role="tabpanel"
             id="event-panel-upcoming"
             aria-labelledby="event-tab-upcoming"
-            className="flex flex-col items-center justify-center rounded-[4px] border border-dashed border-border bg-muted/60 px-6 py-14 text-center"
+            className="space-y-5"
           >
-            <span className="flex size-11 items-center justify-center rounded-[4px] border border-border bg-card text-info">
-              <CalendarClock className="size-5" aria-hidden />
-            </span>
-            <h3 className="mt-4 text-[16px] font-bold text-foreground">
-              No Other Upcoming Events Listed Yet
-            </h3>
-            <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted-foreground">
-              Hackverse is happening today. Future workshops, speaker sessions,
-              and competitions organized by the Indus University AI Computing
-              Society will appear here.
-            </p>
-            <Button
-              type="button"
-              variant="brand"
-              size="lg"
-              className="mt-5"
-              onClick={() => setActiveTab("hackverse")}
-            >
-              Go to Hackverse
-              <ArrowRight
-                className="size-3.5"
-                data-icon="inline-end"
-                aria-hidden
-              />
-            </Button>
+            <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 lg:flex-row lg:items-center">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="panel-label">Upcoming Showcase</span>
+                  <Badge variant="default" className="gap-1">
+                    <Rocket className="size-3" aria-hidden />
+                    Registration Open
+                  </Badge>
+                  <Badge variant="secondary">{IDEAFEST.category}</Badge>
+                </div>
+                <h3 className="mt-2 text-[22px] font-bold text-foreground">
+                  {IDEAFEST.title}
+                </h3>
+                <p className="mt-0.5 text-[13px] font-semibold text-primary-text">
+                  {IDEAFEST.tagline}
+                </p>
+                <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-muted-foreground">
+                  {IDEAFEST.fullDescription}
+                </p>
+              </div>
+
+              <dl className="grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-2">
+                <div className="rounded-[4px] border border-border bg-surface-nested px-3 py-2">
+                  <dt className="panel-label">Date</dt>
+                  <dd className="mt-1 flex items-center gap-1.5 text-[12px] font-semibold text-foreground">
+                    <CalendarClock className="size-3 text-info" aria-hidden />
+                    1 Jan 2027
+                  </dd>
+                </div>
+                <div className="rounded-[4px] border border-border bg-surface-nested px-3 py-2">
+                  <dt className="panel-label">Fee</dt>
+                  <dd className="mt-1 flex items-center gap-1.5 text-[12px] font-semibold text-foreground">
+                    <Wallet className="size-3 text-info" aria-hidden />
+                    PKR 500
+                  </dd>
+                </div>
+                <div className="rounded-[4px] border border-border bg-surface-nested px-3 py-2">
+                  <dt className="panel-label">Team Size</dt>
+                  <dd className="mt-1 flex items-center gap-1.5 text-[12px] font-semibold text-foreground">
+                    <Users className="size-3 text-info" aria-hidden />
+                    2 to 4
+                  </dd>
+                </div>
+                <div className="rounded-[4px] border border-border bg-surface-nested px-3 py-2">
+                  <dt className="panel-label">Venue</dt>
+                  <dd className="mt-1 flex items-center gap-1.5 text-[12px] font-semibold text-foreground">
+                    <MapPin className="size-3 text-info" aria-hidden />
+                    Auditorium
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-[1.4fr_0.6fr]">
+              <div className="rounded-[4px] border border-border bg-surface-nested p-5">
+                <p className="panel-label">Key Highlights</p>
+                <ul className="mt-3 grid gap-2 text-[13px] sm:grid-cols-2">
+                  {IDEAFEST.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <Check
+                        className="mt-0.5 size-3.5 shrink-0 text-success"
+                        strokeWidth={2.5}
+                        aria-hidden
+                      />
+                      <span className="text-foreground/90">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-[4px] border border-border bg-surface-nested p-5">
+                <div>
+                  <p className="panel-label">Awards &amp; Recognition</p>
+                  <ul className="mt-3 space-y-2 text-[12px]">
+                    {IDEAFEST.awards.map((award) => (
+                      <li key={award.position} className="flex items-start justify-between gap-2">
+                        <span className="font-bold text-foreground">
+                          {award.position}
+                        </span>
+                        <span className="text-right text-muted-foreground">
+                          {award.prize}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-5 flex flex-col gap-2">
+                  <Button asChild variant="brand" size="lg" className="w-full">
+                    <Link href="/events/ideafest-2027#register">
+                      Register Your Team
+                      <ArrowRight className="size-3.5" data-icon="inline-end" aria-hidden />
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg" className="w-full">
+                    <Link href="/events/ideafest-2027">
+                      View Full Details &amp; Rubric
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </div>
