@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/site/logo";
+import { MobileNav } from "@/components/site/mobile-nav";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 
 export function SiteHeader({
@@ -12,8 +13,8 @@ export function SiteHeader({
 }) {
   return (
     <header className="sticky top-0 z-40 h-13 border-b border-border bg-card/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-full w-[95%] 2xl:max-w-[1440px] items-center justify-between gap-4">
-        <div className="flex items-center gap-6">
+      <div className="mx-auto flex h-full w-[95%] 2xl:max-w-[1440px] items-center justify-between gap-2 sm:gap-4">
+        <div className="flex min-w-0 items-center gap-6">
           <Logo showSubtitle />
           {showNav && (
             <nav
@@ -41,9 +42,10 @@ export function SiteHeader({
             </nav>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
-          {children}
+          {children && <div className="hidden sm:flex sm:items-center">{children}</div>}
+          {showNav && <MobileNav />}
         </div>
       </div>
     </header>
