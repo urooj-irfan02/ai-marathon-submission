@@ -108,6 +108,61 @@ export const SCHEMA_STATEMENTS: string[] = [
      ON prompt_forge_submissions (created_at DESC)`,
   `ALTER TABLE prompt_forge_submissions DROP CONSTRAINT IF EXISTS prompt_forge_submissions_semester_check`,
   `ALTER TABLE prompt_forge_submissions ADD CONSTRAINT prompt_forge_submissions_semester_check CHECK (semester BETWEEN 1 AND 8)`,
+
+  /* IDEAFEST 2027 live settings (single row, id = 1) */
+  `CREATE TABLE IF NOT EXISTS ideafest_settings (
+    id                    smallint    PRIMARY KEY CHECK (id = 1),
+    registration_open     boolean     NOT NULL DEFAULT true,
+    popup_enabled         boolean     NOT NULL DEFAULT true,
+    payment_instructions  text        NOT NULL DEFAULT 'Send PKR 500 per group to Easypaisa account 03060049380 (Account Title: Emaan) or scan the QR code. Enter the Transaction ID below and upload a clear payment screenshot.',
+    updated_at            timestamptz NOT NULL DEFAULT now()
+  )`,
+  `INSERT INTO ideafest_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING`,
+  `UPDATE ideafest_settings
+     SET payment_instructions = 'Send PKR 500 per group to Easypaisa account 03060049380 (Account Title: Emaan) or scan the QR code. Enter the Transaction ID below and upload a clear payment screenshot.'
+     WHERE id = 1 AND payment_instructions LIKE '%Update these account details%'`,
+
+  /* IDEAFEST 2027 team registrations (manual payment proof + admin review) */
+  `CREATE TABLE IF NOT EXISTS ideafest_registrations (
+    id                            uuid PRIMARY KEY,
+    reference_id                  text        NOT NULL UNIQUE,
+    team_name                     text        NOT NULL,
+    leader_name                   text        NOT NULL,
+    leader_email                  text        NOT NULL,
+    leader_phone                  text        NOT NULL,
+    leader_student_id             text        NOT NULL,
+    leader_program                text        NOT NULL,
+    leader_semester               smallint    NOT NULL CHECK (leader_semester BETWEEN 1 AND 8),
+    leader_linkedin               text,
+    leader_github                 text,
+    members_json                  jsonb       NOT NULL DEFAULT '[]'::jsonb,
+    project_title                 text        NOT NULL,
+    project_category              text        NOT NULL,
+    project_summary               text        NOT NULL,
+    sdgs                          text[]      NOT NULL DEFAULT '{}',
+    video_url                     text,
+    payment_method                text        NOT NULL,
+    transaction_id                text        NOT NULL,
+    sender_name                   text,
+    payment_screenshot_url        text        NOT NULL,
+    payment_screenshot_public_id  text        NOT NULL,
+    payment_screenshot_format     text        NOT NULL,
+    payment_screenshot_width      integer     NOT NULL,
+    payment_screenshot_height     integer     NOT NULL,
+    payment_screenshot_bytes      integer     NOT NULL,
+    status                        text        NOT NULL DEFAULT 'pending'
+                                  CHECK (status IN ('pending', 'approved', 'rejected')),
+    admin_note                    text,
+    created_at                    timestamptz NOT NULL DEFAULT now(),
+    reviewed_at                   timestamptz,
+    updated_at                    timestamptz NOT NULL DEFAULT now()
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS ideafest_registrations_email_key
+     ON ideafest_registrations (lower(leader_email))`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS ideafest_registrations_tx_key
+     ON ideafest_registrations (lower(transaction_id))`,
+  `CREATE INDEX IF NOT EXISTS ideafest_registrations_created_at_idx
+     ON ideafest_registrations (created_at DESC)`,
 ];
 
 /**
