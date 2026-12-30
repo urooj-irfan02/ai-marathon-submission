@@ -128,7 +128,7 @@ export async function sendIdeafestReceivedEmail(params: {
     `Project Title: ${params.projectTitle}`,
     `Transaction ID: ${params.transactionId}`,
     "",
-    "Our team will verify your PKR 500 Easypaisa payment screenshot and send you another email as soon as your registration is approved or if any issue needs fixing.",
+    "Our team will verify your PKR 500 SadaPay payment screenshot and send you another email as soon as your registration is approved or if any issue needs fixing.",
     "",
     `Event: ${IDEAFEST.date}, ${IDEAFEST.time}`,
     `Venue: ${IDEAFEST.venue}`,
