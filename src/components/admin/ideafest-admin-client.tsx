@@ -343,7 +343,7 @@ export function IdeafestAdminClient({
             className="mt-3 min-h-28 text-[13px]"
             value={paymentInstructions}
             onChange={(e) => setPaymentInstructions(e.target.value)}
-            placeholder="Easypaisa / JazzCash / Bank name, Account Title, Account Number / IBAN..."
+            placeholder="SadaPay / Easypaisa / JazzCash / Bank name, Account Title, Account Number / IBAN..."
           />
         </section>
       </div>
