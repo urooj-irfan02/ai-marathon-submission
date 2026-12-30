@@ -232,7 +232,7 @@ export function IdeafestRegistrationClient({
     try {
       await navigator.clipboard.writeText(IDEAFEST_PAYMENT_DETAILS.accountNumber);
       setCopiedAccount(true);
-      toast.success("Easypaisa number copied");
+      toast.success("SadaPay number copied");
       setTimeout(() => setCopiedAccount(false), 1800);
     } catch {
       toast.error("Select and copy the account number manually.");
@@ -809,7 +809,7 @@ export function IdeafestRegistrationClient({
               </div>
             </header>
 
-            <div className="mb-5 grid gap-4 rounded-[4px] border border-warning/35 bg-warning/10 p-4 sm:grid-cols-[1fr_auto] sm:items-center">
+            <div className="mb-5 rounded-[4px] border border-warning/35 bg-warning/10 p-4">
               <div className="space-y-3 text-[13px]">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="success">{IDEAFEST_PAYMENT_DETAILS.method}</Badge>
@@ -826,7 +826,7 @@ export function IdeafestRegistrationClient({
                     </dd>
                   </div>
                   <div className="rounded-[4px] border border-border bg-card px-3 py-2">
-                    <dt className="panel-label">Easypaisa Number</dt>
+                    <dt className="panel-label">SadaPay Number</dt>
                     <dd className="mt-0.5 flex items-center justify-between gap-2">
                       <span className="font-mono text-[15px] font-bold text-foreground select-all">
                         {IDEAFEST_PAYMENT_DETAILS.accountNumber}
@@ -852,24 +852,6 @@ export function IdeafestRegistrationClient({
                   {paymentInstructions}
                 </p>
               </div>
-
-              <a
-                href={IDEAFEST_PAYMENT_DETAILS.qrImage}
-                target="_blank"
-                rel="noreferrer"
-                title="Open payment QR code full size"
-                className="mx-auto flex w-fit flex-col items-center gap-1.5 rounded-[4px] border border-border bg-white p-2.5 shadow-soft transition-colors hover:border-info sm:mx-0"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={IDEAFEST_PAYMENT_DETAILS.qrImage}
-                  alt="Easypaisa payment QR code for Emaan"
-                  className="size-36 object-contain sm:size-40"
-                />
-                <span className="font-mono text-[10px] font-semibold text-[#1A1614]">
-                  Scan to Pay PKR 500
-                </span>
-              </a>
             </div>
 
             <div className="space-y-4">
