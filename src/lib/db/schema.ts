@@ -114,13 +114,13 @@ export const SCHEMA_STATEMENTS: string[] = [
     id                    smallint    PRIMARY KEY CHECK (id = 1),
     registration_open     boolean     NOT NULL DEFAULT true,
     popup_enabled         boolean     NOT NULL DEFAULT true,
-    payment_instructions  text        NOT NULL DEFAULT 'Send PKR 500 per group to Easypaisa account 03060049380 (Account Title: Emaan) or scan the QR code. Enter the Transaction ID below and upload a clear payment screenshot.',
+    payment_instructions  text        NOT NULL DEFAULT 'Send PKR 500 per group to SadaPay account 03060049380 (Account Title: Emaan). Enter the Transaction ID below and upload a clear payment screenshot.',
     updated_at            timestamptz NOT NULL DEFAULT now()
   )`,
   `INSERT INTO ideafest_settings (id) VALUES (1) ON CONFLICT (id) DO NOTHING`,
   `UPDATE ideafest_settings
-     SET payment_instructions = 'Send PKR 500 per group to Easypaisa account 03060049380 (Account Title: Emaan) or scan the QR code. Enter the Transaction ID below and upload a clear payment screenshot.'
-     WHERE id = 1 AND payment_instructions LIKE '%Update these account details%'`,
+     SET payment_instructions = 'Send PKR 500 per group to SadaPay account 03060049380 (Account Title: Emaan). Enter the Transaction ID below and upload a clear payment screenshot.'
+     WHERE id = 1 AND (payment_instructions LIKE '%Update these account details%' OR payment_instructions LIKE '%Easypaisa account 03060049380%')`,
 
   /* IDEAFEST 2027 team registrations (manual payment proof + admin review) */
   `CREATE TABLE IF NOT EXISTS ideafest_registrations (
