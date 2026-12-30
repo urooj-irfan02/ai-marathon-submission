@@ -194,6 +194,19 @@
   h3 {
     @apply font-heading tracking-tight text-foreground;
   }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not(:disabled),
+  select:not(:disabled),
+  summary,
+  a[href] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  select:disabled {
+    cursor: not-allowed;
+  }
   ::selection {
     background: var(--selection-bg);
     color: var(--selection-fg);
