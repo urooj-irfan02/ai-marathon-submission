@@ -332,6 +332,7 @@ export const IDEAFEST_SDGS = [
 ] as const;
 
 export const IDEAFEST_PAYMENT_METHODS = [
+  "SadaPay",
   "Easypaisa",
   "JazzCash",
   "Bank Transfer",
@@ -339,13 +340,12 @@ export const IDEAFEST_PAYMENT_METHODS = [
 ] as const;
 
 export const IDEAFEST_PAYMENT_DETAILS = {
-  method: "Easypaisa",
+  method: "SadaPay",
   accountTitle: "Emaan",
   accountNumber: "03060049380",
   amount: "PKR 500 per group",
-  qrImage: "/payment.png",
   defaultInstructions:
-    "Send PKR 500 per group to Easypaisa account 03060049380 (Account Title: Emaan) or scan the QR code. Enter the Transaction ID below and upload a clear payment screenshot.",
+    "Send PKR 500 per group to SadaPay account 03060049380 (Account Title: Emaan). Enter the Transaction ID below and upload a clear payment screenshot.",
 } as const;
 
 export const IDEAFEST_EVALUATION = [
