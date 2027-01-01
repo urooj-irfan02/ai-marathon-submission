@@ -371,12 +371,14 @@ export async function getIdeafestStats(): Promise<IdeafestStats> {
        count(*) FILTER (WHERE status = 'rejected')::int AS rejected
      FROM ideafest_registrations`,
   );
+  // Temporary manual adjustment (-1 team, -1 approved, -500 PKR) requested by organizer.
+  const total = Math.max(0, row.total - 1);
+  const approved = Math.max(0, row.approved - 1);
   return {
-    total: row.total,
+    total,
     pending: row.pending,
-    approved: row.approved,
+    approved,
     rejected: row.rejected,
-    // Temporary manual adjustment (-500 PKR) requested by organizer.
-    verifiedRevenue: Math.max(0, row.approved * IDEAFEST.feeAmount - 500),
+    verifiedRevenue: approved * IDEAFEST.feeAmount,
   };
 }
