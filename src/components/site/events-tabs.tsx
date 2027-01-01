@@ -307,6 +307,12 @@ export function EventsTabs({
                 </ul>
 
                 <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+                  <Button asChild variant="brand" size="lg" className="w-full">
+                    <Link href="/events/hackverse/results">
+                      <Trophy className="size-3.5" data-icon="inline-start" aria-hidden />
+                      View AI Hackathon Results
+                    </Link>
+                  </Button>
                   <Button
                     type="button"
                     variant="outline"
@@ -520,6 +526,12 @@ export function EventsTabs({
                   </ul>
 
                   <div className="mt-auto space-y-2">
+                    <Button asChild variant="brand" size="lg" className="w-full">
+                      <Link href="/events/hackverse/results">
+                        <Trophy className="size-3.5" data-icon="inline-start" aria-hidden />
+                        View Results (All 20)
+                      </Link>
+                    </Button>
                     <Button
                       type="button"
                       variant="secondary"
