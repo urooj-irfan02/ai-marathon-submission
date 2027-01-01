@@ -376,6 +376,7 @@ export async function getIdeafestStats(): Promise<IdeafestStats> {
     pending: row.pending,
     approved: row.approved,
     rejected: row.rejected,
-    verifiedRevenue: row.approved * IDEAFEST.feeAmount,
+    // Temporary manual adjustment (-500 PKR) requested by organizer.
+    verifiedRevenue: Math.max(0, row.approved * IDEAFEST.feeAmount - 500),
   };
 }
