@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Clock, Lock, Sparkles, UserRound } from "lucide-react";
+import { ArrowLeft, Clock, Lock, Sparkles, Trophy, UserRound } from "lucide-react";
 import { AiHackathonClient } from "@/components/hackverse/ai-hackathon-client";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
@@ -80,15 +80,23 @@ export default function AiHackathonPage() {
             <p className="mt-2.5 max-w-2xl text-[14px] leading-relaxed text-muted-foreground">
               {HACKVERSE.segments.aiHackathon.description}
             </p>
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="size-3.5 text-info" aria-hidden />
-                {HACKVERSE.segments.aiHackathon.duration}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <UserRound className="size-3.5 text-info" aria-hidden />
-                Solo Participants Only
-              </span>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-muted-foreground">
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="size-3.5 text-info" aria-hidden />
+                  {HACKVERSE.segments.aiHackathon.duration}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <UserRound className="size-3.5 text-info" aria-hidden />
+                  Solo Participants Only
+                </span>
+              </div>
+              <Button asChild variant="brand" size="sm">
+                <Link href="/events/hackverse/results">
+                  <Trophy className="size-3.5" data-icon="inline-start" aria-hidden />
+                  View Results
+                </Link>
+              </Button>
             </div>
           </div>
         </section>
